@@ -292,6 +292,21 @@
             background-color: var(--bg-surface-elevated);
             color: var(--primary);
         }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem 0.5rem; }
+            h1 { font-size: 2.25rem; }
+            .header-subtitle { font-size: 1rem; }
+            .header-section { padding: 2rem 1rem; margin-bottom: 2rem; }
+            .unit-card { padding: 1.5rem; margin-bottom: 1.5rem; }
+            .unit-title { font-size: 1.75rem; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            .callout-box { padding: 1.25rem; margin: 1.5rem 0; }
+            .navbar { gap: 0.5rem; padding: 0.75rem; justify-content: center; }
+            .nav-link { font-size: 0.9rem; padding: 0.5rem; }
+            .stats-table { display: block; overflow-x: auto; }
+            h3 { font-size: 1.3rem; }
+            .unit-number { padding: 0.2rem 0.75rem; font-size: 1.2rem; }
+        }
     </style>
 </head>
 <body>
@@ -447,8 +462,25 @@
 
         <hr>
 
+        <h3>4. Hydrogen & Fuel Cells (The "Fuel of the Future")</h3>
+        <ul>
+            <li><strong>Hydrogen (H2):</strong> Has the <span class="mcq-highlight">highest calorific value</span> (energy per unit mass) of any fuel. 
+                <br>&rarr; When burned, its only byproduct is <span class="mcq-highlight">Water (H2O)</span>, meaning ZERO greenhouse gas emissions.
+            </li>
+            <li><strong>Types of Hydrogen (Color Codes):</strong>
+                <ul class="sub-list">
+                    <li><span class="mcq-term">Grey Hydrogen:</span> Extracted from natural gas (fossil fuels). High emissions.</li>
+                    <li><span class="mcq-term">Blue Hydrogen:</span> Extracted from fossil fuels, but CO2 is captured and stored (Carbon Capture).</li>
+                    <li><span class="mcq-highlight">Green Hydrogen:</span> Produced via electrolysis of water using entirely <span class="mcq-highlight">Renewable Energy</span>. Zero emissions. National Green Hydrogen Mission aims to make India a global hub.</li>
+                </ul>
+            </li>
+            <li><strong>Fuel Cells:</strong> Devices that convert the chemical energy of hydrogen and oxygen directly into <span class="mcq-highlight">Electricity</span>, heat, and water. Highly efficient and silent.</li>
+        </ul>
+
+        <hr>
+
         <div class="callout-box success">
-            <h4 class="callout-title">4. Biomass and Biogas</h4>
+            <h4 class="callout-title">5. Biomass and Biogas</h4>
             <ul>
                 <li><strong>Biomass:</strong> Organic matter from plants and animals (firewood, crop residue, cow dung). Burning raw biomass directly is inefficient and causes severe indoor air pollution (respiratory issues in rural women).</li>
                 <li><strong>Biogas (Gobar Gas):</strong> Produced by the <span class="mcq-highlight">Anaerobic digestion</span> (breakdown in the absence of oxygen) of organic waste by methanogenic bacteria.</li>
@@ -463,7 +495,7 @@
 
         <hr>
 
-        <h3>5. Geothermal, Tidal, and OTEC</h3>
+        <h3>6. Geothermal, Tidal, and OTEC</h3>
         <table class="stats-table">
             <tr>
                 <th>Energy Source</th>

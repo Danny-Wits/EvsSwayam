@@ -292,6 +292,21 @@
             background-color: var(--bg-surface-elevated);
             color: var(--primary);
         }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem 0.5rem; }
+            h1 { font-size: 2.25rem; }
+            .header-subtitle { font-size: 1rem; }
+            .header-section { padding: 2rem 1rem; margin-bottom: 2rem; }
+            .unit-card { padding: 1.5rem; margin-bottom: 1.5rem; }
+            .unit-title { font-size: 1.75rem; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            .callout-box { padding: 1.25rem; margin: 1.5rem 0; }
+            .navbar { gap: 0.5rem; padding: 0.75rem; justify-content: center; }
+            .nav-link { font-size: 0.9rem; padding: 0.5rem; }
+            .stats-table { display: block; overflow-x: auto; }
+            h3 { font-size: 1.3rem; }
+            .unit-number { padding: 0.2rem 0.75rem; font-size: 1.2rem; }
+        }
     </style>
 </head>
 <body>
@@ -378,10 +393,29 @@
                         <ul class="sub-list">
                             <li><span class="mcq-highlight">Irish Potato Famine (1845):</span> Caused by the fungus <span class="mcq-term">Phytophthora infestans</span>. The entire country relied on one potato clone (Lumper).</li>
                             <li><span class="mcq-highlight">Bengal Famine (1943):</span> Mass starvation partly triggered by the <span class="mcq-term">Brown Spot Disease</span> (Helminthosporium oryzae) wiping out the rice crop.</li>
+                            <li><span class="mcq-highlight">Southern Corn Leaf Blight (1970):</span> The US lost 15% of its maize crop because virtually all plants shared the exact same vulnerable cytoplasm (cms-T).</li>
                         </ul>
                     </li>
                 </ul>
             </div>
+        </div>
+
+        <hr>
+
+        <div class="callout-box">
+            <h4 class="callout-title">Deep Dive: Impact of Genetically Modified Organisms (GMOs)</h4>
+            <ul>
+                <li><strong>GMOs in Agriculture:</strong> Organisms whose genetic material has been altered using recombinant DNA technology.
+                    <br>&rarr; <span class="mcq-highlight">Bt Cotton</span> is currently the <span class="mcq-term">only GM crop</span> permitted for commercial cultivation in India. 
+                    <br>&rarr; <strong>Regulatory Body:</strong> <span class="mcq-highlight">GEAC</span> (Genetic Engineering Appraisal Committee) under the Ministry of Environment, Forest & Climate Change.
+                </li>
+                <li><strong>Controversies & Risks to Agrobiodiversity:</strong>
+                    <ul class="sub-list">
+                        <li><span class="mcq-term">Gene Flow:</span> Transgenes from GM crops can accidentally cross-pollinate with wild relatives, potentially creating herbicide-resistant "superweeds."</li>
+                        <li><span class="mcq-term">Terminator Technology (GURTs):</span> Genetic modification creating plants that produce sterile seeds, forcing farmers to buy seeds every year rather than saving them. (Currently banned internationally under CBD).</li>
+                    </ul>
+                </li>
+            </ul>
         </div>
 
     </div>

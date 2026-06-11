@@ -292,6 +292,21 @@
             background-color: var(--bg-surface-elevated);
             color: var(--primary);
         }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem 0.5rem; }
+            h1 { font-size: 2.25rem; }
+            .header-subtitle { font-size: 1rem; }
+            .header-section { padding: 2rem 1rem; margin-bottom: 2rem; }
+            .unit-card { padding: 1.5rem; margin-bottom: 1.5rem; }
+            .unit-title { font-size: 1.75rem; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            .callout-box { padding: 1.25rem; margin: 1.5rem 0; }
+            .navbar { gap: 0.5rem; padding: 0.75rem; justify-content: center; }
+            .nav-link { font-size: 0.9rem; padding: 0.5rem; }
+            .stats-table { display: block; overflow-x: auto; }
+            h3 { font-size: 1.3rem; }
+            .unit-number { padding: 0.2rem 0.75rem; font-size: 1.2rem; }
+        }
     </style>
 </head>
 <body>
@@ -529,6 +544,49 @@
             </li>
             <li><strong>Altitudinal Gradient:</strong> Species diversity decreases as altitude/elevation increases on a mountain.</li>
         </ul>
+
+        <hr>
+
+        <h3>Important Species Concepts (Highly Tested)</h3>
+        <table class="stats-table">
+            <tr>
+                <th>Species Type</th>
+                <th>Definition & Examples</th>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Keystone Species</span></td>
+                <td>Species whose impact on its community is disproportionately large relative to its abundance. If removed, the ecosystem dramatically changes or collapses. (e.g., <span class="mcq-term">Sea Otters</span> in kelp forests, <span class="mcq-term">Fig trees</span> in tropical forests).</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Indicator Species</span></td>
+                <td>Species whose presence, absence, or abundance reflects a specific environmental condition (often pollution). (e.g., <span class="mcq-term">Lichens</span> indicate clean air / low SO2; <span class="mcq-term">Frogs</span> indicate water quality).</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Flagship Species</span></td>
+                <td>Charismatic species chosen to represent an environmental cause, raising awareness and funds. (e.g., <span class="mcq-term">Giant Panda</span> for WWF, <span class="mcq-term">Bengal Tiger</span> for Project Tiger).</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Umbrella Species</span></td>
+                <td>Species with large habitat needs. Protecting them automatically protects many other species in the same habitat. (e.g., <span class="mcq-term">Tiger, Elephant</span>).</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <div class="callout-box">
+            <h4 class="callout-title">Endemism in India (MCQ Focus)</h4>
+            <ul>
+                <li><span class="mcq-term">Endemic Species:</span> Species that are unique to a defined geographic location and found absolutely nowhere else on Earth.</li>
+                <li><strong>Famous Indian Endemics:</strong>
+                    <ul class="sub-list">
+                        <li><span class="mcq-highlight">Lion-tailed Macaque:</span> Endemic to the Western Ghats (Silent Valley NP).</li>
+                        <li><span class="mcq-highlight">Sangai (Dancing Deer):</span> Endemic to Keibul Lamjao NP in Loktak Lake, Manipur.</li>
+                        <li><span class="mcq-highlight">Nilgiri Tahr:</span> Endemic to the Nilgiri Hills (Eravikulam NP, Kerala).</li>
+                        <li><span class="mcq-highlight">Kashmir Stag (Hangul):</span> Endemic to Dachigam NP, Jammu & Kashmir.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
 
         <hr>
 

@@ -296,6 +296,21 @@
             background-color: var(--bg-surface-elevated);
             color: var(--primary);
         }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem 0.5rem; }
+            h1 { font-size: 2.25rem; }
+            .header-subtitle { font-size: 1rem; }
+            .header-section { padding: 2rem 1rem; margin-bottom: 2rem; }
+            .unit-card { padding: 1.5rem; margin-bottom: 1.5rem; }
+            .unit-title { font-size: 1.75rem; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+            .callout-box { padding: 1.25rem; margin: 1.5rem 0; }
+            .navbar { gap: 0.5rem; padding: 0.75rem; justify-content: center; }
+            .nav-link { font-size: 0.9rem; padding: 0.5rem; }
+            .stats-table { display: block; overflow-x: auto; }
+            h3 { font-size: 1.3rem; }
+            .unit-number { padding: 0.2rem 0.75rem; font-size: 1.2rem; }
+        }
     </style>
 </head>
 <body>
@@ -420,6 +435,25 @@
 
         <hr>
 
+        <div class="callout-box success">
+            <h4 class="callout-title">Plant Nutrients & Bioindicators</h4>
+            <ul>
+                <li><strong>Macronutrients (Required in large amounts):</strong> <span class="mcq-highlight">N, P, K (Primary)</span> and Ca, Mg, S (Secondary).
+                    <ul class="sub-list">
+                        <li><span class="mcq-term">Nitrogen (N) Deficiency:</span> Causes <span class="mcq-highlight">Chlorosis</span> (yellowing of older leaves).</li>
+                        <li><span class="mcq-term">Phosphorus (P) Deficiency:</span> Stunted growth, dark green/purple leaves.</li>
+                        <li><span class="mcq-term">Potassium (K) Deficiency:</span> Scorched leaf edges, weak stems.</li>
+                    </ul>
+                </li>
+                <li><strong>Micronutrients:</strong> Fe, Mn, Zn, Cu, Mo, B, Cl.
+                    <br>&rarr; <span class="mcq-highlight">Zinc (Zn) deficiency</span> causes Khaira disease in Rice.
+                </li>
+                <li><strong>Soil Bioindicators:</strong> <span class="mcq-term">Earthworms</span> are called "farmer's friends" as they naturally aerate soil and increase humus. High earthworm counts indicate excellent soil health.</li>
+            </ul>
+        </div>
+
+        <hr>
+
         <h3>Major Soil Types of India (ICAR Classification)</h3>
         <table class="stats-table">
             <tr>
@@ -468,9 +502,10 @@
                 </ul>
             </div>
             <div>
-                <h4 style="color: #34d399;">Conservation Methods</h4>
+                <h4 style="color: #34d399;">Conservation Methods & Schemes</h4>
                 <ul>
-                    <li><strong>Agronomic:</strong> <span class="mcq-highlight">Contour farming</span> (ploughing perpendicular to the slope), <span class="mcq-highlight">Crop rotation</span>, <span class="mcq-highlight">Strip cropping</span> (alternating rows of tall/short crops to break wind), <span class="mcq-highlight">Mulching</span>.</li>
+                    <li><strong>Agronomic:</strong> <span class="mcq-highlight">Contour farming</span> (ploughing perpendicular to the slope), <span class="mcq-highlight">Crop rotation</span>, <span class="mcq-highlight">Strip cropping</span> (alternating rows of tall/short crops to break wind), <span class="mcq-highlight">Mulching</span> (covering soil with organic residue to retain moisture).</li>
+                    <li><span class="fact-badge">Policy</span> <strong>Soil Health Card Scheme:</strong> Launched by Govt of India in <span class="mcq-highlight">2015</span> in Suratgarh, Rajasthan. Assesses 12 parameters (N, P, K, pH, EC, OC, etc.) to give farmers precise fertilizer recommendations.</li>
                     <li><strong>Mechanical:</strong> <span class="mcq-highlight">Terracing</span> (stair-steps on steep mountain slopes), <span class="mcq-highlight">Contour bunding</span>, <span class="mcq-highlight">Check dams</span>.</li>
                     <li><strong>Biological:</strong> <span class="mcq-highlight">Shelterbelts / Windbreaks</span> (planting rows of trees to reduce wind speed in deserts).</li>
                 </ul>
