@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSD-012: Block 3 - Energy & Minerals</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --bg-base: #0f172a; 
+            --bg-surface: #1e293b; 
+            --bg-surface-elevated: #334155;
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --text-subtle: #cbd5e1;
+            
+            --primary: #38bdf8; 
+            --primary-dark: #0284c7;
+            --secondary: #818cf8;
+            
+            --alert-bg: #451a03;
+            --alert-border: #f59e0b;
+            --alert-text: #fde68a;
+            
+            --success-bg: #064e3b;
+            --success-border: #10b981;
+            --success-text: #a7f3d0;
+            
+            --mcq-bg: #fbbf24; 
+            --mcq-text: #1e3a8a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-base) 100%);
+            border-radius: 16px;
+            border: 1px solid var(--bg-surface-elevated);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 3.5rem;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            font-weight: 300;
+        }
+
+        .unit-card {
+            background-color: var(--bg-surface);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .unit-title {
+            color: var(--primary);
+            font-size: 2.25rem;
+            border-bottom: 3px solid var(--primary-dark);
+            padding-bottom: 1rem;
+            margin-top: 0;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .unit-number {
+            background-color: var(--primary);
+            color: var(--bg-base);
+            padding: 0.25rem 1rem;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        h3::before {
+            content: ">>";
+            color: var(--text-muted);
+            margin-right: 0.75rem;
+            font-size: 1rem;
+        }
+
+        h4 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--text-muted);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .content-grid.two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-subtle);
+            font-size: 1.05rem;
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 0.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sub-list {
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+        }
+        
+        .sub-list li::before {
+            content: "-";
+            color: var(--text-muted);
+        }
+
+        .mcq-highlight {
+            background-color: var(--mcq-bg);
+            color: var(--mcq-text);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+        
+        .mcq-term {
+            color: #38bdf8;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .callout-box {
+            background-color: var(--alert-bg);
+            border-left: 5px solid var(--alert-border);
+            padding: 1.75rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .callout-box.success {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+        }
+
+        .callout-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-top: 0;
+            color: var(--alert-text);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .success .callout-title {
+            color: var(--success-text);
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: var(--bg-surface-elevated);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .stats-table th, .stats-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--bg-surface);
+        }
+
+        .stats-table th {
+            background-color: #0f172a;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--bg-surface-elevated);
+            margin: 3rem 0;
+        }
+
+        .fact-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            background-color: #ef4444;
+            color: white;
+            padding: 0.1rem 0.5rem;
+            border-radius: 9999px;
+            font-weight: 800;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .navbar {
+            background-color: var(--bg-surface);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            border: 1px solid var(--bg-surface-elevated);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--bg-surface-elevated);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="block-1-ecosystem.html" class="nav-link">Block 1</a>
+        <a href="block-2-resources.html" class="nav-link">Block 2</a>
+        <a href="block-3-energy.html" class="nav-link active">Block 3</a>
+        <a href="block-4-agrobio.html" class="nav-link">Block 4</a>
+    </nav>
+
+    <div class="header-section">
+        <h1>MSD-012: Ecosystem & Natural Resources</h1>
+        <div class="header-subtitle">Intensive MCQ Revision Notes | Block 3: Energy & Minerals</div>
+    </div>
+
+    <!-- ==========================================
+         UNIT 1: RENEWABLE & NON-RENEWABLE RESOURCES
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">1</span> 
+            Renewable & Non-Renewable Resources
+        </h2>
+
+        <h3>Core Classification</h3>
+        <ul>
+            <li><strong>Non-renewable (Exhaustible):</strong> Finite reserves. Cannot be replenished on a human timescale. (<span class="mcq-highlight">Fossil Fuels, Nuclear Fuels, Mineral Ores</span>).</li>
+            <li><strong>Renewable (Inexhaustible):</strong> Constantly replenished by natural processes. (<span class="mcq-highlight">Solar, Wind, Hydro, Biomass, Tidal</span>).</li>
+        </ul>
+
+        <div class="callout-box success">
+            <h4 class="callout-title">MCQ Focus: Fossil Fuels Deep Dive</h4>
+            <ul>
+                <li><strong>Coal Types (Ranked by Carbon content & Heating value):</strong>
+                    <ul class="sub-list">
+                        <li><span class="mcq-term">Peat:</span> Lowest grade, < 40% carbon. High moisture.</li>
+                        <li><span class="mcq-term">Lignite (Brown Coal):</span> 40-55% carbon. (Found in Neyveli, TN).</li>
+                        <li><span class="mcq-term">Bituminous:</span> 55-80% carbon. Most widely used commercial coal in India (Gondwana fields).</li>
+                        <li><span class="mcq-term">Anthracite:</span> Highest grade, <span class="mcq-highlight">> 85% carbon</span>. Hard, burns clean with no smoke. Found in J&K (Kargil).</li>
+                    </ul>
+                </li>
+                <li style="margin-top: 1rem;"><strong>Environmental Impacts of Coal:</strong>
+                    <ul class="sub-list">
+                        <li>Produces <span class="mcq-highlight">Fly Ash</span> containing toxic heavy metals.</li>
+                        <li>Releases SOx (Sulfur Oxides) and NOx (Nitrogen Oxides), the primary culprits behind <span class="mcq-highlight">Acid Rain</span> (H2SO4 and HNO3).</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <div class="content-grid two-col">
+            <div>
+                <h3>Petroleum (Crude Oil)</h3>
+                <ul>
+                    <li>Known as <span class="mcq-term">Liquid Gold</span>.</li>
+                    <li>Refined via <span class="mcq-highlight">Fractional Distillation</span> into petrol, diesel, kerosene, and naphtha based on boiling points.</li>
+                    <li><strong>Major Disasters (Oil Spills):</strong> 
+                        <br>&rarr; <span class="mcq-highlight">Exxon Valdez (1989)</span> in Alaska.
+                        <br>&rarr; <span class="mcq-highlight">Deepwater Horizon (2010)</span> in the Gulf of Mexico (Largest marine oil spill).
+                    </li>
+                    <li>Oil spills coat bird feathers and marine mammal fur, destroying their insulation and causing death by hypothermia.</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Natural Gas</h3>
+                <ul>
+                    <li>The <span class="mcq-highlight">cleanest burning</span> fossil fuel. Produces virtually no SOx or particulate matter.</li>
+                    <li>Primary component: <span class="mcq-highlight">Methane (CH4)</span> (~80-90%).</li>
+                    <li><strong>CNG vs LPG:</strong>
+                        <br>&rarr; <span class="mcq-term">CNG (Compressed Natural Gas):</span> Primarily Methane. Lighter than air.
+                        <br>&rarr; <span class="mcq-term">LPG (Liquefied Petroleum Gas):</span> Primarily <span class="mcq-highlight">Propane and Butane</span>. Heavier than air.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="callout-box">
+            <h4 class="callout-title">Nuclear Energy</h4>
+            <ul>
+                <li><strong>Fission vs Fusion:</strong> Commercial nuclear reactors use <span class="mcq-highlight">Nuclear Fission</span> (splitting a heavy nucleus like <span class="mcq-term">Uranium-235</span> or Plutonium-239). Fusion (combining light nuclei) is what powers the Sun.</li>
+                <li><strong>Major Nuclear Disasters:</strong>
+                    <ul class="sub-list">
+                        <li><span class="mcq-highlight">Chernobyl (1986):</span> Ukraine (USSR). Reactor 4 explosion. Worst in history.</li>
+                        <li><span class="mcq-highlight">Fukushima Daiichi (2011):</span> Japan. Triggered by a 9.0 magnitude earthquake and subsequent tsunami.</li>
+                    </ul>
+                </li>
+                <li><strong>India's Nuclear Program:</strong>
+                    <ul class="sub-list">
+                        <li>First nuclear plant: <span class="mcq-term">Tarapur</span> (Maharashtra, 1969).</li>
+                        <li>Largest nuclear plant: <span class="mcq-term">Kudankulam</span> (Tamil Nadu, built with Russian tech).</li>
+                    </ul>
+                </li>
+                <li><strong>Environmental Impact:</strong> Clean operation (no GHGs), but poses severe long-term risks regarding <span class="mcq-highlight">Radioactive Waste Disposal</span>.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 2: ALTERNATIVE ENERGY RESOURCES
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">2</span> 
+            Alternative Energy Resources
+        </h2>
+
+        <h3>1. Solar Energy</h3>
+        <ul>
+            <li><strong>Photovoltaic (PV) Technology:</strong> Directly converts sunlight into electricity using semiconductor materials, primarily <span class="mcq-highlight">Silicon</span>.</li>
+            <li><strong>CSP (Concentrated Solar Power):</strong> Uses mirrors/lenses to concentrate sunlight to heat a fluid, which creates steam to drive a turbine.</li>
+            <li><span class="fact-badge">Policy</span> <strong>International Solar Alliance (ISA):</strong> Launched by India and France in 2015. Headquarters located in <span class="mcq-highlight">Gurugram, Haryana</span>.</li>
+            <li><strong>India's Potential:</strong> India receives ~5000 trillion kWh of solar radiation per year, with over 300 clear sunny days. Bhadla Solar Park (Rajasthan) is one of the world's largest.</li>
+        </ul>
+
+        <hr>
+
+        <div class="content-grid two-col">
+            <div>
+                <h3>2. Wind Energy</h3>
+                <ul>
+                    <li>Harnesses the <span class="mcq-term">Kinetic Energy</span> of the wind to turn turbines.</li>
+                    <li><strong>Constraint:</strong> Requires a minimum constant wind speed of <span class="mcq-highlight">~15 km/hr (4 m/s)</span> to be viable.</li>
+                    <li>Highest potential is in coastal and hilly terrains.</li>
+                    <li><span class="fact-badge">STAT</span> <span class="mcq-highlight">Tamil Nadu</span> is the leading state in wind energy capacity in India. <span class="mcq-term">Muppandal Wind Farm</span> (TN) is India's largest.</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>3. Hydropower</h3>
+                <ul>
+                    <li>Converts kinetic energy of falling water into electricity.</li>
+                    <li><span class="mcq-term">Micro/Mini Hydel:</span> < 25 MW. Minimal environmental impact. Run-of-the-river projects.</li>
+                    <li><strong>Impacts of Large Dams:</strong> 
+                        <ul class="sub-list">
+                            <li>Massive submergence of forests and wildlife habitats.</li>
+                            <li>Displacement and rehabilitation of local indigenous communities. (e.g., <span class="mcq-highlight">Narmada Bachao Andolan</span> led by Medha Patkar opposing the Sardar Sarovar Dam).</li>
+                            <li>Risk of Reservoir-Induced Seismicity (Earthquakes).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="callout-box success">
+            <h4 class="callout-title">4. Biomass and Biogas</h4>
+            <ul>
+                <li><strong>Biomass:</strong> Organic matter from plants and animals (firewood, crop residue, cow dung). Burning raw biomass directly is inefficient and causes severe indoor air pollution (respiratory issues in rural women).</li>
+                <li><strong>Biogas (Gobar Gas):</strong> Produced by the <span class="mcq-highlight">Anaerobic digestion</span> (breakdown in the absence of oxygen) of organic waste by methanogenic bacteria.</li>
+                <li><strong>Composition of Biogas:</strong>
+                    <br>&rarr; <span class="mcq-highlight">Methane (CH4): 50 - 70%</span> (The primary combustible component).
+                    <br>&rarr; <span class="mcq-term">Carbon Dioxide (CO2): 30 - 40%</span>.
+                    <br>&rarr; Traces of H2S and moisture.
+                </li>
+                <li><strong>Advantages:</strong> Clean-burning (no smoke), reduces GHG emissions, and the byproduct slurry is an <span class="mcq-term">excellent nitrogen-rich manure</span>.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>5. Geothermal, Tidal, and OTEC</h3>
+        <table class="stats-table">
+            <tr>
+                <th>Energy Source</th>
+                <th>Concept & Indian Locations</th>
+            </tr>
+            <tr>
+                <td><strong>Geothermal Energy</strong></td>
+                <td>Harnesses heat from the Earth's interior (magma heating groundwater). <br><strong>Locations:</strong> <span class="mcq-highlight">Puga Valley (Ladakh)</span>, <span class="mcq-highlight">Manikaran (Himachal Pradesh)</span>, Tattapani (Chhattisgarh).</td>
+            </tr>
+            <tr>
+                <td><strong>Tidal Energy</strong></td>
+                <td>Utilizes the gravitational pull of the moon and sun causing high and low tides. Needs a minimum tidal range of 5 meters. <br><strong>Locations:</strong> <span class="mcq-highlight">Gulf of Khambhat & Gulf of Kutch (Gujarat)</span>, Sunderbans delta (WB).</td>
+            </tr>
+            <tr>
+                <td><strong>OTEC (Ocean Thermal)</strong></td>
+                <td>Ocean Thermal Energy Conversion. Exploits the temperature difference (gradient) between warm surface water and cold deep ocean water (needs &Delta;T of at least <span class="mcq-highlight">20°C</span>). Good potential in Lakshadweep and Andaman.</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 3: MINERAL RESOURCES
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">3</span> 
+            Mineral Resources, Usage & Issues
+        </h2>
+
+        <h3>Classification of Minerals</h3>
+        <ul>
+            <li><strong>Metallic Minerals:</strong> Can be melted to obtain new products.
+                <ul class="sub-list">
+                    <li><span class="mcq-term">Ferrous:</span> Contain Iron. (e.g., Iron ore, Manganese, Chromite).</li>
+                    <li><span class="mcq-term">Non-Ferrous:</span> Do not contain Iron. (e.g., Copper, Bauxite/Aluminum, Gold, Silver).</li>
+                </ul>
+            </li>
+            <li><strong>Non-Metallic Minerals:</strong> Yield no new products on melting. (e.g., <span class="mcq-highlight">Mica, Limestone, Gypsum, Diamond, Graphite</span>).</li>
+            <li><span class="fact-badge">Geo-Fact</span> The <span class="mcq-highlight">Chhota Nagpur Plateau</span> (covering Jharkhand, Odisha, WB, Chhattisgarh) is known as the "Ruhr of India" due to its immense mineral wealth.</li>
+        </ul>
+
+        <hr>
+
+        <div class="callout-box">
+            <h4 class="callout-title">Ocean Mining (The Future)</h4>
+            <ul>
+                <li><strong>Polymetallic Nodules (Manganese Nodules):</strong> Potato-shaped lumps found on the deep ocean floor (abyssal plains), 4000-6000 meters deep.</li>
+                <li>They contain rich concentrations of <span class="mcq-highlight">Manganese, Iron, Nickel, Copper, and Cobalt</span>.</li>
+                <li>India has exclusive rights to explore these nodules in the Central Indian Ocean Basin.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Environmental & Health Impacts of Mining</h3>
+        <div class="content-grid two-col">
+            <div>
+                <h4 style="color: #f87171;">Environmental Impacts</h4>
+                <ul>
+                    <li><strong>Deforestation:</strong> Clearing pristine forests, especially in tribal belts of Central India.</li>
+                    <li><strong>Acid Mine Drainage (AMD):</strong> Exposure of sulfur-bearing rocks to air/water creates Sulfuric Acid, lowering the pH of nearby rivers drastically.</li>
+                    <li><strong>Tailings Ponds:</strong> Toxic chemical waste (like Cyanide used in gold extraction) stored in large dams, prone to breaching.</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 style="color: #f59e0b;">Occupational Health Hazards (MCQ)</h4>
+                <ul>
+                    <li><span class="mcq-term">Silicosis:</span> Lung disease caused by inhaling <span class="mcq-highlight">Silica dust</span> (common in stone crushing, quartz mining).</li>
+                    <li><span class="mcq-term">Pneumoconiosis (Black Lung):</span> Caused by prolonged inhalation of <span class="mcq-highlight">Coal dust</span>.</li>
+                    <li><span class="mcq-term">Asbestosis:</span> Lung scarring caused by inhaling <span class="mcq-highlight">Asbestos fibers</span> (known carcinogen causing mesothelioma).</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

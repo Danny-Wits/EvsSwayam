@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSD-012: Block 4 - Agrobiodiversity</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --bg-base: #0f172a; 
+            --bg-surface: #1e293b; 
+            --bg-surface-elevated: #334155;
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --text-subtle: #cbd5e1;
+            
+            --primary: #38bdf8; 
+            --primary-dark: #0284c7;
+            --secondary: #818cf8;
+            
+            --alert-bg: #451a03;
+            --alert-border: #f59e0b;
+            --alert-text: #fde68a;
+            
+            --success-bg: #064e3b;
+            --success-border: #10b981;
+            --success-text: #a7f3d0;
+            
+            --mcq-bg: #fbbf24; 
+            --mcq-text: #1e3a8a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-base) 100%);
+            border-radius: 16px;
+            border: 1px solid var(--bg-surface-elevated);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 3.5rem;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            font-weight: 300;
+        }
+
+        .unit-card {
+            background-color: var(--bg-surface);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .unit-title {
+            color: var(--primary);
+            font-size: 2.25rem;
+            border-bottom: 3px solid var(--primary-dark);
+            padding-bottom: 1rem;
+            margin-top: 0;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .unit-number {
+            background-color: var(--primary);
+            color: var(--bg-base);
+            padding: 0.25rem 1rem;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        h3::before {
+            content: ">>";
+            color: var(--text-muted);
+            margin-right: 0.75rem;
+            font-size: 1rem;
+        }
+
+        h4 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--text-muted);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .content-grid.two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-subtle);
+            font-size: 1.05rem;
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 0.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sub-list {
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+        }
+        
+        .sub-list li::before {
+            content: "-";
+            color: var(--text-muted);
+        }
+
+        .mcq-highlight {
+            background-color: var(--mcq-bg);
+            color: var(--mcq-text);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+        
+        .mcq-term {
+            color: #38bdf8;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .callout-box {
+            background-color: var(--alert-bg);
+            border-left: 5px solid var(--alert-border);
+            padding: 1.75rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .callout-box.success {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+        }
+
+        .callout-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-top: 0;
+            color: var(--alert-text);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .success .callout-title {
+            color: var(--success-text);
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: var(--bg-surface-elevated);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .stats-table th, .stats-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--bg-surface);
+        }
+
+        .stats-table th {
+            background-color: #0f172a;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--bg-surface-elevated);
+            margin: 3rem 0;
+        }
+
+        .fact-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            background-color: #ef4444;
+            color: white;
+            padding: 0.1rem 0.5rem;
+            border-radius: 9999px;
+            font-weight: 800;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .navbar {
+            background-color: var(--bg-surface);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            border: 1px solid var(--bg-surface-elevated);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--bg-surface-elevated);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="block-1-ecosystem.html" class="nav-link">Block 1</a>
+        <a href="block-2-resources.html" class="nav-link">Block 2</a>
+        <a href="block-3-energy.html" class="nav-link">Block 3</a>
+        <a href="block-4-agrobio.html" class="nav-link active">Block 4</a>
+    </nav>
+
+    <div class="header-section">
+        <h1>MSD-012: Ecosystem & Natural Resources</h1>
+        <div class="header-subtitle">Intensive MCQ Revision Notes | Block 4: Agrobiodiversity</div>
+    </div>
+
+    <!-- ==========================================
+         UNIT 1: CONCEPT, ORIGIN & IMPORTANCE
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">1</span> 
+            Agrobiodiversity: Concept, Origin & Importance
+        </h2>
+
+        <h3>Core Concepts</h3>
+        <ul>
+            <li><strong>Agrobiodiversity:</strong> A crucial subset of overall biodiversity. It encompasses all components of biological diversity relevant to food and agriculture (plants, animals, microbes).</li>
+            <li>Includes not just crop plants and livestock, but also <span class="mcq-term">"Associated Biodiversity"</span> (soil microbes, earthworms, pollinators like bees, and natural predators).</li>
+            <li><span class="fact-badge">Name</span> <span class="mcq-highlight">N.I. Vavilov</span> (Russian botanist) identified <span class="mcq-highlight">8 Centers of Origin</span> in the 1920s. These are geographical regions where the wild ancestors of modern crop plants were first domesticated by ancient farmers.</li>
+            <li><strong>Hindustani Center:</strong> India is considered the center of origin for major crops like Rice, Sugarcane, Mango, Black Pepper, and Eggplant (Brinjal).</li>
+        </ul>
+
+        <hr>
+
+        <div class="callout-box success">
+            <h4 class="callout-title">The Importance of Agrobiodiversity</h4>
+            <ul>
+                <li><strong>Resilience to Shocks:</strong> High genetic diversity acts as an "insurance policy" against diseases, pests, and climate extremes.</li>
+                <li><strong>Food & Nutritional Security:</strong> Provides a wider dietary base. Globally, over <span class="mcq-highlight">50,000</span> plant species are edible, yet just 3 crops (Rice, Wheat, Maize) provide 60% of the world's plant-based calories.</li>
+                <li><strong>Ecosystem Services:</strong>
+                    <ul class="sub-list">
+                        <li><span class="mcq-term">Pollination:</span> 1/3rd of global food production relies on animal/insect pollinators.</li>
+                        <li><span class="mcq-term">Nutrient Cycling:</span> Soil biota (Rhizobium, Mycorrhizae) maintain soil fertility naturally.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         UNIT 2: SHRINKING AGROBIODIVERSITY
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">2</span> 
+            Shrinking Agrobiodiversity
+        </h2>
+
+        <div class="content-grid two-col">
+            <div>
+                <h3 style="color: #f87171;">Causes of Loss (MCQ Focus)</h3>
+                <ul>
+                    <li><span class="mcq-highlight">The Green Revolution (1960s):</span>
+                        <ul class="sub-list">
+                            <li><span class="fact-badge">Name</span> Father of Global GR: <span class="mcq-term">Norman Borlaug</span>.</li>
+                            <li><span class="fact-badge">Name</span> Father of Indian GR: <span class="mcq-term">M.S. Swaminathan</span>.</li>
+                            <li>Driven by the introduction of <span class="mcq-highlight">HYVs (High Yielding Varieties)</span> of wheat and rice, which completely replaced thousands of traditional, locally adapted "landraces".</li>
+                        </ul>
+                    </li>
+                    <li><strong>Monoculture:</strong> Cultivating a single genetically uniform crop over vast areas. Destroys the habitat for beneficial insects.</li>
+                    <li><strong>Agrochemicals:</strong> Indiscriminate use of synthetic chemical fertilizers and broad-spectrum pesticides kills non-target organisms (frogs, spiders, bees).</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 style="color: #f59e0b;">Consequences (Historical Disasters)</h3>
+                <ul>
+                    <li><strong>Genetic Erosion:</strong> The permanent, irreversible loss of unique genetic traits (like drought or salinity resistance) stored in traditional varieties.</li>
+                    <li><strong>Extreme Vulnerability to Pests:</strong> Monocultures have zero genetic firewall.
+                        <ul class="sub-list">
+                            <li><span class="mcq-highlight">Irish Potato Famine (1845):</span> Caused by the fungus <span class="mcq-term">Phytophthora infestans</span>. The entire country relied on one potato clone (Lumper).</li>
+                            <li><span class="mcq-highlight">Bengal Famine (1943):</span> Mass starvation partly triggered by the <span class="mcq-term">Brown Spot Disease</span> (Helminthosporium oryzae) wiping out the rice crop.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 3: MANAGEMENT OF AGROBIODIVERSITY
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">3</span> 
+            Management & Sustainable Practices
+        </h2>
+
+        <h3>Sustainable Agricultural Practices</h3>
+        <ul>
+            <li><strong>Organic Farming:</strong> Completely avoids synthetic agrochemicals. Relies on ecological processes, <span class="mcq-highlight">crop rotation, green manure, compost, and biofertilizers</span>. (e.g., Sikkim is India's first 100% organic state).</li>
+            <li><strong>Biofertilizers:</strong> Living microorganisms that enrich the nutrient quality of soil.
+                <ul class="sub-list">
+                    <li><span class="mcq-term">Rhizobium:</span> Symbiotic in root nodules of leguminous plants.</li>
+                    <li><span class="mcq-term">Azolla & Anabaena:</span> Fern and cyanobacteria symbiosis extensively used in Rice paddies.</li>
+                    <li><span class="mcq-term">Mycorrhizae:</span> Fungi associated with plant roots that drastically increase <span class="mcq-highlight">Phosphorus absorption</span>.</li>
+                </ul>
+            </li>
+            <li><strong>Mixed Cropping:</strong> Growing two or more crops simultaneously on the same land <span class="mcq-highlight">without any definite row pattern</span> (e.g., broadcasting wheat + gram seeds). Reduces risk of total crop failure.</li>
+            <li><strong>Intercropping:</strong> Growing two or more crops simultaneously in a <span class="mcq-highlight">definite row pattern</span> (e.g., 2 rows of maize followed by 1 row of soybean). Maximizes sunlight/water utilization.</li>
+        </ul>
+
+        <hr>
+
+        <div class="callout-box">
+            <h4 class="callout-title">IPM (Integrated Pest Management)</h4>
+            <p style="color: var(--text-subtle); margin-top: 0;">An ecological approach combining multiple strategies to keep pest populations below the Economic Injury Level (EIL).</p>
+            <ul>
+                <li><strong>Cultural Control:</strong> Crop rotation, altering planting dates, deep summer ploughing.</li>
+                <li><strong>Mechanical/Physical Control:</strong> Hand-picking pests, light traps, sticky traps, netting.</li>
+                <li><strong>Biological Control:</strong> Releasing natural enemies (Predators, Parasitoids, Pathogens).
+                    <br>&rarr; e.g., Using <span class="mcq-term">Ladybird beetles</span> to eat Aphids.
+                </li>
+                <li><strong>Chemical Control:</strong> Used only as the <span class="mcq-highlight">absolute last resort</span>, using selective and less toxic chemicals.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Biopesticides (Highly Tested)</h3>
+        <table class="stats-table">
+            <tr>
+                <th>Biopesticide</th>
+                <th>Source / Mechanism</th>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Neem</span></td>
+                <td>Contains the active compound <span class="mcq-term">Azadirachtin</span>. Acts as a powerful insect repellent and antifeedant.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Bt (Bacillus thuringiensis)</span></td>
+                <td>A naturally occurring soil bacterium that produces toxic protein crystals (Cry proteins) fatal to specific insect larvae (like the Cotton Bollworm). Used to create Bt Cotton.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Trichoderma</span></td>
+                <td>A free-living fungus used extensively as a biocontrol agent against plant <span class="mcq-term">root-borne pathogens</span>.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Baculoviruses</span></td>
+                <td>Viruses (e.g., NPV) that are highly species-specific and attack only targeted insects, leaving non-target beneficial insects unharmed.</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 4: CHALLENGES AND OPPORTUNITIES
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">4</span> 
+            Challenges, Conservation & Laws
+        </h2>
+
+        <h3>Agrobiodiversity Conservation Methods</h3>
+        <div class="content-grid two-col">
+            <div>
+                <h4 style="color: #34d399;">In-Situ (On-Farm) Conservation</h4>
+                <ul>
+                    <li>Farmers growing diverse traditional crops in their original agro-ecosystems.</li>
+                    <li><strong>Agroforestry:</strong> Integrating woody perennials (trees/shrubs) with crops/animals.
+                        <ul class="sub-list">
+                            <li><span class="mcq-term">Agrisilviculture:</span> Crops + Trees.</li>
+                            <li><span class="mcq-term">Silvopasture:</span> Trees + Pasture (animals).</li>
+                            <li><span class="mcq-term">Agrosilvopasture:</span> Trees + Crops + Animals.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Participatory Plant Breeding (PPB):</strong> Scientists and local farmers working together to develop new crop varieties that suit local micro-climates.</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 style="color: #f87171;">Ex-Situ Conservation</h4>
+                <ul>
+                    <li><strong>Global Seed Vault:</strong> The <span class="mcq-highlight">Svalbard "Doomsday" Seed Vault</span> located in Norway (Arctic Circle). Designed to survive global catastrophes.</li>
+                    <li><strong>India's National Bureaus (Must Memorize):</strong>
+                        <ul class="sub-list">
+                            <li><span class="mcq-highlight">NBPGR</span> (Plant Genetic Resources): Headquartered in <span class="mcq-term">New Delhi</span>. Stores seeds at -18°C.</li>
+                            <li><span class="mcq-highlight">NBAGR</span> (Animal Genetic Resources): Located in <span class="mcq-term">Karnal (Haryana)</span>.</li>
+                            <li><span class="mcq-highlight">NBFGR</span> (Fish Genetic Resources): Located in <span class="mcq-term">Lucknow (UP)</span>.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="callout-box">
+            <h4 class="callout-title">Legal Protection & Intellectual Property</h4>
+            <ul>
+                <li><strong>Geographical Indications (GI Tags):</strong> 
+                    <br>&rarr; A sign used on products that have a specific geographical origin and possess qualities or a reputation due to that origin.
+                    <br>&rarr; Protects traditional agricultural knowledge from being patented by foreign corporations (Biopiracy).
+                    <br>&rarr; <span class="fact-badge">Fact</span> <span class="mcq-highlight">Darjeeling Tea</span> was the first product in India to receive a GI tag (2004). 
+                    <br>&rarr; Other Agrobiodiversity GI examples: <span class="mcq-term">Basmati Rice, Navara Rice (Kerala), Bhalia Wheat (Gujarat)</span>.
+                </li>
+                <li><strong>PPV&FR Act (2001):</strong> <span class="mcq-highlight">Protection of Plant Varieties and Farmers' Rights Act</span>. 
+                    <br>&rarr; India's unique law that protects the intellectual property rights of plant breeders to encourage investment, but <span class="mcq-highlight">explicitly protects the rights of farmers</span> to save, use, sow, resow, exchange, share, or sell their farm produce, including seeds of a protected variety.
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

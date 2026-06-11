@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSD-012: Ecosystem and Natural Resources</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --bg-base: #0f172a; 
+            --bg-surface: #1e293b; 
+            --bg-surface-elevated: #334155;
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --text-subtle: #cbd5e1;
+            
+            --primary: #38bdf8; 
+            --primary-dark: #0284c7;
+            --secondary: #818cf8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-base) 100%);
+            border-radius: 16px;
+            border: 1px solid var(--bg-surface-elevated);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 3.5rem;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            font-weight: 300;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .block-card {
+            background-color: var(--bg-surface);
+            border-radius: 16px;
+            padding: 3rem;
+            text-decoration: none;
+            color: var(--text-main);
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            display: block;
+        }
+
+        .block-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+        }
+
+        .block-number {
+            display: inline-block;
+            background-color: var(--primary-dark);
+            color: var(--text-main);
+            padding: 0.25rem 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .block-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin: 0 0 1rem 0;
+            font-weight: 700;
+        }
+
+        .block-desc {
+            color: var(--text-subtle);
+            font-size: 1.05rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-section">
+        <h1>MSD-012</h1>
+        <div class="header-subtitle">Ecosystem and Natural Resources | Intensive MCQ Revision Notes</div>
+    </div>
+
+    <div class="grid-layout">
+        <a href="block-1-ecosystem.html" class="block-card">
+            <span class="block-number">Block 1</span>
+            <h2 class="block-title">Ecosystem</h2>
+            <p class="block-desc">Concepts of Ecosystem, Biodiversity Levels & Distribution, Loss of Biodiversity, and Conservation Methods.</p>
+        </a>
+
+        <a href="block-2-resources.html" class="block-card">
+            <span class="block-number">Block 2</span>
+            <h2 class="block-title">Natural Resources</h2>
+            <p class="block-desc">Land Use, Soil Horizons & Conservation, Water Distribution, Quality Parameters, and Competitive Uses.</p>
+        </a>
+
+        <a href="block-3-energy.html" class="block-card">
+            <span class="block-number">Block 3</span>
+            <h2 class="block-title">Energy & Minerals</h2>
+            <p class="block-desc">Renewable & Non-Renewable Resources, Alternative Energy, Mineral Usage, and Environmental Impacts of Mining.</p>
+        </a>
+
+        <a href="block-4-agrobio.html" class="block-card">
+            <span class="block-number">Block 4</span>
+            <h2 class="block-title">Agrobiodiversity</h2>
+            <p class="block-desc">Concepts & Importance, Causes of Shrinking Agrobiodiversity, Sustainable Management, and Conservation Laws.</p>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

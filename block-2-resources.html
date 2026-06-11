@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSD-012: Block 2 - Natural Resources</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --bg-base: #0f172a; 
+            --bg-surface: #1e293b; 
+            --bg-surface-elevated: #334155;
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --text-subtle: #cbd5e1;
+            
+            --primary: #38bdf8; 
+            --primary-dark: #0284c7;
+            --secondary: #818cf8;
+            
+            --alert-bg: #451a03;
+            --alert-border: #f59e0b;
+            --alert-text: #fde68a;
+            
+            --success-bg: #064e3b;
+            --success-border: #10b981;
+            --success-text: #a7f3d0;
+            
+            --mcq-bg: #fbbf24; 
+            --mcq-text: #1e3a8a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-base) 100%);
+            border-radius: 16px;
+            border: 1px solid var(--bg-surface-elevated);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 3.5rem;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            font-weight: 300;
+        }
+
+        .unit-card {
+            background-color: var(--bg-surface);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .unit-title {
+            color: var(--primary);
+            font-size: 2.25rem;
+            border-bottom: 3px solid var(--primary-dark);
+            padding-bottom: 1rem;
+            margin-top: 0;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .unit-number {
+            background-color: var(--primary);
+            color: var(--bg-base);
+            padding: 0.25rem 1rem;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        h3::before {
+            content: ">>";
+            color: var(--text-muted);
+            margin-right: 0.75rem;
+            font-size: 1rem;
+        }
+
+        h4 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--text-muted);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .content-grid.two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-subtle);
+            font-size: 1.05rem;
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 0.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sub-list {
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+        }
+        
+        .sub-list li::before {
+            content: "-";
+            color: var(--text-muted);
+        }
+
+        .mcq-highlight {
+            background-color: var(--mcq-bg);
+            color: var(--mcq-text);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+        
+        .mcq-term {
+            color: #38bdf8;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .callout-box {
+            background-color: var(--alert-bg);
+            border-left: 5px solid var(--alert-border);
+            padding: 1.75rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .callout-box.success {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+        }
+
+        .callout-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-top: 0;
+            color: var(--alert-text);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .success .callout-title {
+            color: var(--success-text);
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: var(--bg-surface-elevated);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .stats-table th, .stats-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--bg-surface);
+        }
+
+        .stats-table th {
+            background-color: #0f172a;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--bg-surface-elevated);
+            margin: 3rem 0;
+        }
+
+        .fact-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            background-color: #ef4444;
+            color: white;
+            padding: 0.1rem 0.5rem;
+            border-radius: 9999px;
+            font-weight: 800;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .badge-blue { background-color: #2563eb; }
+        .badge-green { background-color: #16a34a; }
+        .badge-purple { background-color: #9333ea; }
+
+        .navbar {
+            background-color: var(--bg-surface);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            border: 1px solid var(--bg-surface-elevated);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--bg-surface-elevated);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="block-1-ecosystem.html" class="nav-link">Block 1</a>
+        <a href="block-2-resources.html" class="nav-link active">Block 2</a>
+        <a href="block-3-energy.html" class="nav-link">Block 3</a>
+        <a href="block-4-agrobio.html" class="nav-link">Block 4</a>
+    </nav>
+
+    <div class="header-section">
+        <h1>MSD-012: Ecosystem & Natural Resources</h1>
+        <div class="header-subtitle">Intensive MCQ Revision Notes | Block 2: Natural Resources</div>
+    </div>
+
+    <!-- ==========================================
+         UNIT 1: LAND RESOURCES
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">1</span> 
+            Land Resources & Degradation
+        </h2>
+
+        <div class="content-grid two-col">
+            <div>
+                <h3>Global & Indian Land Stats</h3>
+                <ul>
+                    <li><span class="fact-badge">STAT</span> Earth's surface: <span class="mcq-highlight">29.2% Land</span> vs 70.8% Water.</li>
+                    <li><span class="fact-badge">STAT</span> India covers <span class="mcq-highlight">2.4%</span> of global land area, but supports <span class="mcq-highlight">~17.5%</span> of world's population and 18% of livestock.</li>
+                    <li>Land is a <span class="mcq-term">finite</span>, non-expandable resource.</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Land Use Pattern in India</h3>
+                <ul>
+                    <li><span class="mcq-highlight">Net Sown Area (NSA):</span> Approx <span class="mcq-highlight">46%</span> of total geographical area. Highest among major countries.</li>
+                    <li><strong>Forest Cover:</strong> Currently ~24.6%. The National Forest Policy (1952/1988) mandates a target of <span class="mcq-highlight">33% forest cover</span> (60% in hills, 20% in plains).</li>
+                    <li><strong>Fallow Land:</strong> Cultivable land left uncultivated temporarily to regain fertility.</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="callout-box">
+            <h4 class="callout-title">MCQ Focus: Forms of Land Degradation</h4>
+            <ul>
+                <li><strong>Desertification:</strong> The UNEP defines it as land degradation in arid, semi-arid, and dry sub-humid areas resulting from climatic variations and human activities.
+                    <br>&rarr; Over <span class="mcq-highlight">30% of India's land</span> is undergoing desertification/degradation (highest in Rajasthan, Gujarat, Maharashtra).
+                </li>
+                <li><strong>Waterlogging:</strong> Accumulation of excess water on the soil surface/subsurface. Raises the water table.
+                    <br>&rarr; Restricts aeration to plant roots (hypoxia).
+                    <br>&rarr; Highly prevalent in Punjab, Haryana, and areas around the <span class="mcq-term">Indira Gandhi Canal (Rajasthan)</span> due to unlined canals and excessive irrigation.
+                </li>
+                <li><strong>Salinization:</strong> Often follows waterlogging. High evaporation draws groundwater up via capillary action, depositing <span class="mcq-highlight">Chlorides and Sulfates of Sodium, Calcium, and Magnesium</span> on the surface.
+                    <br>&rarr; <span class="mcq-highlight">Gypsum (CaSO4)</span> is added to reclaim saline/alkaline soils.
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Impact of Mining on Land</h3>
+        <ul>
+            <li><strong>Open-cast Mining:</strong> Stripping surface vegetation and soil. Causes massive deforestation, loss of topsoil, and creates huge <span class="mcq-term">Overburden Dumps</span>.</li>
+            <li><strong>Underground Mining:</strong> Causes land <span class="mcq-highlight">Subsidence</span> (sinking of earth's surface), common in the coalfields of Jharia (Jharkhand) and Raniganj (West Bengal).</li>
+            <li><strong>Acid Mine Drainage (AMD):</strong> Pyrite (FeS2) in mine waste reacts with oxygen and water to form <span class="mcq-highlight">Sulfuric Acid</span>, polluting local soils and rivers.</li>
+        </ul>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 2: SOIL RESOURCES
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">2</span> 
+            Soil Resources & Conservation
+        </h2>
+
+        <h3>Soil Formation (Pedogenesis)</h3>
+        <ul>
+            <li>Soil is a dynamic natural body. It takes <span class="mcq-highlight">hundreds to thousands of years</span> to form a single inch of mature topsoil.</li>
+            <li><strong>Weathering:</strong> The physical (wind/water/ice), chemical (hydration/oxidation/carbonation), and biological (roots/lichens) breakdown of parent rock.</li>
+            <li><strong>Humification:</strong> Decomposition of organic matter to form <span class="mcq-highlight">Humus</span> (dark, amorphous, colloidal substance highly resistant to microbial action).</li>
+        </ul>
+
+        <hr>
+
+        <div class="callout-box success">
+            <h4 class="callout-title">Mastering the Soil Profile (Horizons)</h4>
+            <p style="color: var(--text-subtle); margin-top: 0; margin-bottom: 1rem;">A vertical section through different layers of soil is the soil profile.</p>
+            <ul>
+                <li><span class="mcq-highlight">O-Horizon (Organic):</span> Topmost layer composed of leaf litter and undecomposed organic matter. <span class="mcq-term">Absent in agricultural fields</span> and deserts; found in forests.</li>
+                <li><span class="mcq-highlight">A-Horizon (Topsoil):</span> Rich in organic matter (humus) mixed with minerals. Darkest layer. Maximum biological activity occurs here.</li>
+                <li><span class="mcq-highlight">E-Horizon (Eluviation):</span> Zone of maximum <span class="mcq-term">Leaching</span>. Minerals (silicates, clays) are washed down from here. Light in color.</li>
+                <li><span class="mcq-highlight">B-Horizon (Subsoil):</span> Zone of <span class="mcq-term">Illuviation</span> (Accumulation). Minerals leached from above accumulate here. Rich in iron/aluminum compounds.</li>
+                <li><span class="mcq-highlight">C-Horizon:</span> Partially weathered parent rock. No biological activity.</li>
+                <li><span class="mcq-highlight">R-Horizon:</span> Unweathered parent Bedrock.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Soil Texture</h3>
+        <ul>
+            <li>Defined by the relative proportions of Sand, Silt, and Clay.
+                <ul class="sub-list">
+                    <li><strong>Sand:</strong> Largest particles (0.05 - 2.0 mm). High porosity, low water retention.</li>
+                    <li><strong>Silt:</strong> Medium particles (0.002 - 0.05 mm).</li>
+                    <li><strong>Clay:</strong> Smallest particles (<span class="mcq-highlight">&lt; 0.002 mm</span>). Highest surface area. <span class="mcq-highlight">Highest water holding capacity</span>.</li>
+                </ul>
+            </li>
+            <li><span class="mcq-term">Loam Soil:</span> Ideal agricultural soil. A balanced mixture of sand (~40%), silt (~40%), and clay (~20%).</li>
+        </ul>
+
+        <hr>
+
+        <h3>Major Soil Types of India (ICAR Classification)</h3>
+        <table class="stats-table">
+            <tr>
+                <th>Soil Type</th>
+                <th>Coverage</th>
+                <th>MCQ Characteristics</th>
+            </tr>
+            <tr>
+                <td><span class="mcq-term">Alluvial Soil</span></td>
+                <td><span class="mcq-highlight">~43% (Largest)</span></td>
+                <td>Found in Indo-Gangetic plains & river deltas. Highly fertile. Rich in Potash, poor in N and P. <br><strong>Khadar:</strong> New, fertile alluvium. <br><strong>Bhangar:</strong> Old alluvium with calcareous nodules (kankar).</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-term">Black Soil (Regur)</span></td>
+                <td>~15%</td>
+                <td>Found in Deccan Plateau (Maharashtra, MP, Gujarat). Formed from basaltic lava. Extremely high clay content. Has <span class="mcq-highlight">"Self-ploughing"</span> capacity (develops deep cracks when dry). Ideal for <span class="mcq-highlight">Cotton</span>.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-term">Red Soil</span></td>
+                <td>~18.5%</td>
+                <td>Found in low rainfall areas of eastern/southern Deccan. Red color is due to diffusion of <span class="mcq-highlight">Iron oxide (Ferric oxide)</span>. Porous, poor in N, P, and humus.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-term">Laterite Soil</span></td>
+                <td>~4.5%</td>
+                <td>Formed in regions of high temp & heavy rainfall (Western Ghats). Intense leaching of silica removes nutrients. Rich in Fe and Al oxides. Widely used for <span class="mcq-highlight">making bricks</span>. Supports cashew, tea, coffee.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-term">Peaty / Marshy</span></td>
+                <td>Kerala, coastal</td>
+                <td>Formed in heavy rainfall/high humidity areas. Extremely high organic matter. Heavy, dark, and highly acidic.</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h3>Soil Erosion & Conservation</h3>
+        <div class="content-grid two-col">
+            <div>
+                <h4 style="color: #f87171;">Types of Water Erosion</h4>
+                <ul>
+                    <li><span class="mcq-term">Splash Erosion:</span> Impact of raindrops breaking soil aggregates.</li>
+                    <li><span class="mcq-term">Sheet Erosion:</span> Uniform removal of topsoil by surface runoff. (Most dangerous as it goes unnoticed).</li>
+                    <li><span class="mcq-term">Rill Erosion:</span> Runoff forming small, finger-like channels.</li>
+                    <li><span class="mcq-term">Gully Erosion:</span> Rills deepen and widen into deep gullies. Makes land completely unfit for agriculture (e.g., <span class="mcq-highlight">Chambal Ravines</span> in MP/UP).</li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: #34d399;">Conservation Methods</h4>
+                <ul>
+                    <li><strong>Agronomic:</strong> <span class="mcq-highlight">Contour farming</span> (ploughing perpendicular to the slope), <span class="mcq-highlight">Crop rotation</span>, <span class="mcq-highlight">Strip cropping</span> (alternating rows of tall/short crops to break wind), <span class="mcq-highlight">Mulching</span>.</li>
+                    <li><strong>Mechanical:</strong> <span class="mcq-highlight">Terracing</span> (stair-steps on steep mountain slopes), <span class="mcq-highlight">Contour bunding</span>, <span class="mcq-highlight">Check dams</span>.</li>
+                    <li><strong>Biological:</strong> <span class="mcq-highlight">Shelterbelts / Windbreaks</span> (planting rows of trees to reduce wind speed in deserts).</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 3: WATER: STATUS, DISTRIBUTION & QUALITY
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">3</span> 
+            Water: Status, Distribution & Quality
+        </h2>
+
+        <div class="callout-box">
+            <h4 class="callout-title">Core Statistics: Global Water Distribution</h4>
+            <ul>
+                <li>Total Earth Water: <span class="mcq-highlight">97.5% Saline (Oceans/Seas)</span> vs <span class="mcq-highlight">2.5% Freshwater</span>.</li>
+                <li><strong>Breakdown of the 2.5% Freshwater (Extremely important for MCQs):</strong>
+                    <br>&rarr; <span class="mcq-highlight">~68.9%</span> is locked in Glaciers and Ice Caps (Antarctica/Greenland).
+                    <br>&rarr; <span class="mcq-highlight">~30.8%</span> is Groundwater.
+                    <br>&rarr; Only <span class="mcq-highlight">~0.3%</span> is easily accessible surface freshwater (Lakes, Rivers, Swamps).
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Water Quality Parameters (Chemical Indicators)</h3>
+        <ul>
+            <li><strong>DO (Dissolved Oxygen):</strong> Essential for aquatic life. Normal levels are 4 to 8 mg/L. If DO falls below <span class="mcq-highlight">4 mg/L</span>, fish begin to die. Cold water holds more DO than warm water.</li>
+            <li><strong>BOD (Biochemical Oxygen Demand):</strong> The amount of oxygen required by aerobic bacteria to break down organic matter in a water sample.
+                <ul class="sub-list">
+                    <li><span class="mcq-highlight">Higher BOD = Higher Water Pollution</span>.</li>
+                    <li>Drinking water should have BOD < 1 mg/L. Untreated sewage has BOD > 200 mg/L.</li>
+                </ul>
+            </li>
+            <li><strong>COD (Chemical Oxygen Demand):</strong> Measures oxygen required to oxidize <span class="mcq-term">BOTH biodegradable and non-biodegradable</span> organic matter using strong chemicals (like Potassium dichromate).
+                <ul class="sub-list">
+                    <li><span class="mcq-highlight">COD is ALWAYS greater than BOD.</span></li>
+                </ul>
+            </li>
+            <li><strong>Biological Indicators:</strong> The presence of <span class="mcq-highlight">E. coli (Coliform bacteria)</span> is used as the standard indicator for fecal contamination of water.</li>
+        </ul>
+
+        <hr>
+
+        <div class="content-grid two-col">
+            <div>
+                <h3>Eutrophication</h3>
+                <ul>
+                    <li>Process where a water body becomes overly enriched with nutrients, primarily <span class="mcq-highlight">Nitrates and Phosphates</span> (from agricultural runoff and sewage).</li>
+                    <li>Triggers massive <span class="mcq-term">Algal Blooms</span>.</li>
+                    <li>When algae die, decomposing bacteria consume massive amounts of oxygen, leading to <span class="mcq-highlight">Hypoxia</span> (oxygen depletion) and the creation of "Dead Zones" where aquatic life suffocates.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Biomagnification (Biological Magnification)</h3>
+                <ul>
+                    <li>The increasing concentration of a toxic, non-biodegradable substance (like <span class="mcq-highlight">DDT</span> or <span class="mcq-highlight">Mercury</span>) in the tissues of organisms at successively higher trophic levels.</li>
+                    <li><span class="fact-badge">Effect</span> DDT biomagnification in birds interferes with calcium metabolism, causing <span class="mcq-highlight">thinning of eggshells</span> and premature breaking, leading to population decline (e.g., Bald Eagles).</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>Heavy Metal Toxicity (Frequent MCQ Matches)</h3>
+        <table class="stats-table">
+            <tr>
+                <th>Metal Pollutant</th>
+                <th>Disease / Impact</th>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Mercury (Hg)</span></td>
+                <td><span class="mcq-term">Minamata Disease</span> (Neurological syndrome). Discovered in Minamata Bay, Japan due to consumption of contaminated fish.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Cadmium (Cd)</span></td>
+                <td><span class="mcq-term">Itai-Itai Disease</span> (Ouch-Ouch disease). Causes severe softening of bones and kidney failure.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">Lead (Pb)</span></td>
+                <td><span class="mcq-term">Plumbism</span>. Causes anemia, neurological damage, mental retardation in children.</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 4: WATER: COMPETITIVE USES
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">4</span> 
+            Water: Competitive Uses & Disputes
+        </h2>
+
+        <h3>Sectoral Water Demand</h3>
+        <ul>
+            <li><strong>Global Average:</strong> Agriculture (<span class="mcq-highlight">~70%</span>), Industry (~20%), Domestic/Municipal (~10%).</li>
+            <li><strong>Indian Average:</strong> Agriculture is the dominant consumer, utilizing over <span class="mcq-highlight">80-85%</span> of total freshwater resources.</li>
+        </ul>
+
+        <hr>
+
+        <h3>Groundwater Depletion & Consequences</h3>
+        <ul>
+            <li>Caused when the rate of extraction (pumping) exceeds the rate of natural aquifer recharge.</li>
+            <li><strong>Subsidence:</strong> Over-pumping removes hydrostatic pressure holding the soil grains apart, causing the land surface to permanently sink.</li>
+            <li><strong>Saltwater Intrusion:</strong> In coastal areas, over-pumping freshwater aquifers creates a vacuum that draws salty ocean water inland, permanently ruining the aquifer.</li>
+        </ul>
+
+        <hr>
+
+        <div class="callout-box success">
+            <h4 class="callout-title">MCQ Focus: Specific Water Contaminant Diseases</h4>
+            <ul>
+                <li><strong>Fluorosis:</strong> Caused by excess <span class="mcq-highlight">Fluoride (>1.5 mg/L)</span> in drinking water. Endemic in parts of Rajasthan and Andhra Pradesh. 
+                    <br>&rarr; <span class="mcq-term">Dental Fluorosis:</span> Mottling/staining of teeth. 
+                    <br>&rarr; <span class="mcq-term">Skeletal Fluorosis:</span> Crippling deformities of bones (Knock-knee syndrome).
+                </li>
+                <li><strong>Arsenicosis:</strong> Caused by excess <span class="mcq-highlight">Arsenic</span> naturally present in groundwater. 
+                    <br>&rarr; Highly prevalent in the <span class="mcq-highlight">Ganga-Brahmaputra plains (West Bengal, Bangladesh)</span>. 
+                    <br>&rarr; Causes skin lesions, <span class="mcq-term">Blackfoot disease</span>, and skin/bladder cancer.
+                </li>
+                <li><strong>Blue Baby Syndrome (Methemoglobinemia):</strong> Caused by excess <span class="mcq-highlight">Nitrate (>45 mg/L)</span> in drinking water (often from fertilizer runoff). Nitrate binds with hemoglobin, preventing oxygen transport in infants, turning their skin blue.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Types of Water-Related Diseases</h3>
+        <ul>
+            <li><strong>Water-borne:</strong> Ingesting contaminated water (e.g., <span class="mcq-highlight">Cholera, Typhoid, Dysentery, Hepatitis A</span>).</li>
+            <li><strong>Water-washed:</strong> Due to lack of water for personal hygiene (e.g., Scabies, Trachoma, Leprosy).</li>
+            <li><strong>Water-based:</strong> Pathogens spend part of their life cycle in aquatic snails/animals (e.g., <span class="mcq-term">Schistosomiasis / Snail fever</span>).</li>
+            <li><strong>Water-related Insect Vector:</strong> Insects that breed in water (e.g., <span class="mcq-highlight">Malaria, Dengue, Chikungunya</span> via mosquitoes).</li>
+        </ul>
+
+        <hr>
+
+        <h3>Major Interstate Water Disputes in India</h3>
+        <table class="stats-table">
+            <tr>
+                <th>River Dispute</th>
+                <th>Involved States</th>
+            </tr>
+            <tr>
+                <td><span class="mcq-term">Cauvery Water Dispute</span></td>
+                <td><span class="mcq-highlight">Karnataka, Tamil Nadu, Kerala, Puducherry</span></td>
+            </tr>
+            <tr>
+                <td><span class="mcq-term">Narmada Water Dispute</span></td>
+                <td><span class="mcq-highlight">Madhya Pradesh, Gujarat, Maharashtra, Rajasthan</span></td>
+            </tr>
+            <tr>
+                <td><span class="mcq-term">Krishna Water Dispute</span></td>
+                <td><span class="mcq-highlight">Maharashtra, Karnataka, Andhra Pradesh/Telangana</span></td>
+            </tr>
+            <tr>
+                <td><span class="mcq-term">Ravi & Beas Dispute</span></td>
+                <td><span class="mcq-highlight">Punjab, Haryana, Rajasthan</span></td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <h3>Water Conservation Strategies</h3>
+        <ul>
+            <li><strong>Rainwater Harvesting (RWH):</strong> Catching rain where it falls. Methods include rooftop harvesting, percolation tanks, and traditional systems like <span class="mcq-term">Johads</span> (Rajasthan) or <span class="mcq-term">Eris</span> (Tamil Nadu). Tamil Nadu is the first state to make rooftop RWH compulsory.</li>
+            <li><strong>Watershed Management:</strong> A holistic approach integrating soil and water conservation within a natural drainage basin (watershed) to increase biomass production and recharge groundwater.</li>
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>

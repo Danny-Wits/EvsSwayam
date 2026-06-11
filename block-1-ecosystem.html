@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSD-012: Block 1 - Ecosystem</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --bg-base: #0f172a; 
+            --bg-surface: #1e293b; 
+            --bg-surface-elevated: #334155;
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --text-subtle: #cbd5e1;
+            
+            --primary: #38bdf8; 
+            --primary-dark: #0284c7;
+            --secondary: #818cf8;
+            
+            --alert-bg: #451a03;
+            --alert-border: #f59e0b;
+            --alert-text: #fde68a;
+            
+            --success-bg: #064e3b;
+            --success-border: #10b981;
+            --success-text: #a7f3d0;
+            
+            --mcq-bg: #fbbf24; 
+            --mcq-text: #1e3a8a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.7;
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-base) 100%);
+            border-radius: 16px;
+            border: 1px solid var(--bg-surface-elevated);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 3.5rem;
+            margin: 0 0 1rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            font-weight: 300;
+        }
+
+        .unit-card {
+            background-color: var(--bg-surface);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .unit-title {
+            color: var(--primary);
+            font-size: 2.25rem;
+            border-bottom: 3px solid var(--primary-dark);
+            padding-bottom: 1rem;
+            margin-top: 0;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .unit-number {
+            background-color: var(--primary);
+            color: var(--bg-base);
+            padding: 0.25rem 1rem;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        h3::before {
+            content: ">>";
+            color: var(--text-muted);
+            margin-right: 0.75rem;
+            font-size: 1rem;
+        }
+
+        h4 {
+            color: var(--text-main);
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--text-muted);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .content-grid.two-col {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-subtle);
+            font-size: 1.05rem;
+        }
+
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 0.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .sub-list {
+            margin-top: 0.5rem;
+            padding-left: 1rem;
+        }
+        
+        .sub-list li::before {
+            content: "-";
+            color: var(--text-muted);
+        }
+
+        .mcq-highlight {
+            background-color: var(--mcq-bg);
+            color: var(--mcq-text);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+        
+        .mcq-term {
+            color: #38bdf8;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .callout-box {
+            background-color: var(--alert-bg);
+            border-left: 5px solid var(--alert-border);
+            padding: 1.75rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .callout-box.success {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+        }
+
+        .callout-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-top: 0;
+            color: var(--alert-text);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .success .callout-title {
+            color: var(--success-text);
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: var(--bg-surface-elevated);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .stats-table th, .stats-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--bg-surface);
+        }
+
+        .stats-table th {
+            background-color: #0f172a;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: var(--bg-surface-elevated);
+            margin: 3rem 0;
+        }
+
+        .fact-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            background-color: #ef4444;
+            color: white;
+            padding: 0.1rem 0.5rem;
+            border-radius: 9999px;
+            font-weight: 800;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .navbar {
+            background-color: var(--bg-surface);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            border: 1px solid var(--bg-surface-elevated);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--bg-surface-elevated);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="block-1-ecosystem.html" class="nav-link active">Block 1</a>
+        <a href="block-2-resources.html" class="nav-link">Block 2</a>
+        <a href="block-3-energy.html" class="nav-link">Block 3</a>
+        <a href="block-4-agrobio.html" class="nav-link">Block 4</a>
+    </nav>
+
+    <div class="header-section">
+        <h1>MSD-012: Ecosystem & Natural Resources</h1>
+        <div class="header-subtitle">Intensive MCQ Revision Notes | Block 1: Ecosystem</div>
+    </div>
+
+    <!-- ==========================================
+         UNIT 1: CONCEPTS OF ECOSYSTEM
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">1</span> 
+            Concepts of Ecosystem
+        </h2>
+
+        <div class="content-grid two-col">
+            <div>
+                <h3>Fundamental Definitions</h3>
+                <ul>
+                    <li><span class="fact-badge">Name</span> The term "Ecology" was coined by <span class="mcq-highlight">Ernst Haeckel (1869)</span> from Greek 'oikos' (home) and 'logos' (study).</li>
+                    <li><span class="fact-badge">Name</span> The term "Ecosystem" was coined by <span class="mcq-highlight">A.G. Tansley (1935)</span>.</li>
+                    <li><span class="fact-badge">Name</span> "Father of Ecosystem Ecology" is <span class="mcq-highlight">E.P. Odum</span>. He defined it as the basic functional unit of nature.</li>
+                    <li><strong>Ecosystem:</strong> A self-regulating, self-sustaining structural and functional unit of the biosphere.</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3>Ecosystem Components</h3>
+                <ul>
+                    <li><strong>Abiotic (Non-Living):</strong> Climatic (temperature, light, wind), Edaphic (soil properties, topography), Inorganic (C, N, H2O), Organic (Proteins, Carbs).</li>
+                    <li><strong>Biotic (Living):</strong> Producers, Consumers, and Decomposers.</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>Deep Dive: Abiotic Factors (MCQ Specifics)</h3>
+        <ul class="sub-list">
+            <li><strong>Temperature:</strong> Most ecologically relevant environmental factor. 
+                <ul class="sub-list">
+                    <li><span class="mcq-term">Eurythermal:</span> Organisms tolerating a <span class="mcq-highlight">wide range</span> of temperatures (e.g., humans, mammals).</li>
+                    <li><span class="mcq-term">Stenothermal:</span> Organisms restricted to a <span class="mcq-highlight">narrow range</span> (e.g., polar bears, penguins).</li>
+                </ul>
+            </li>
+            <li><strong>Light:</strong> Source of energy for autotrophs.
+                <ul class="sub-list">
+                    <li><span class="mcq-term">PAR (Photosynthetically Active Radiation):</span> Wavelengths between <span class="mcq-highlight">400 - 700 nm</span>.</li>
+                    <li>Plants capture only <span class="mcq-highlight">2-10% of PAR</span> (which is 1-5% of total incident solar radiation).</li>
+                    <li><span class="mcq-term">Sciophytes:</span> Shade-loving plants. <span class="mcq-term">Heliophytes:</span> Sun-loving plants.</li>
+                </ul>
+            </li>
+            <li><strong>Water:</strong> Salinity is crucial for aquatic life.
+                <ul class="sub-list">
+                    <li>Inland waters: <span class="mcq-highlight">&lt; 5 ppt</span> salinity.</li>
+                    <li>Oceans: <span class="mcq-highlight">30 - 35 ppt</span>.</li>
+                    <li>Hypersaline lagoons: <span class="mcq-highlight">&gt; 100 ppt</span>.</li>
+                    <li><span class="mcq-term">Euryhaline</span> (wide salinity tolerance) vs <span class="mcq-term">Stenohaline</span> (narrow tolerance).</li>
+                </ul>
+            </li>
+        </ul>
+
+        <hr>
+
+        <h3>Deep Dive: Biotic Factors</h3>
+        <ul>
+            <li><strong>Producers (Transducers/Autotrophs):</strong> Convert solar energy into chemical energy. Include plants, phytoplankton, cyanobacteria.</li>
+            <li><strong>Consumers (Heterotrophs/Phagotrophs):</strong>
+                <ul class="sub-list">
+                    <li><strong>Primary (1°):</strong> Herbivores (Cow, Grasshopper, Zooplankton).</li>
+                    <li><strong>Secondary (2°):</strong> Primary Carnivores (Frog, Fox).</li>
+                    <li><strong>Tertiary (3°):</strong> Secondary Carnivores (Snake, Wolf).</li>
+                    <li><strong>Top Carnivores:</strong> Not preyed upon by others (Lion, Eagle).</li>
+                </ul>
+            </li>
+            <li><strong>Decomposers (Saprotrophs/Osmotrophs):</strong> Break down complex dead organic matter (detritus) into simple inorganic substances. Primarily <span class="mcq-highlight">Bacteria and Fungi</span>.</li>
+        </ul>
+
+        <div class="callout-box">
+            <h4 class="callout-title">MCQ Formula: Productivity</h4>
+            <ul>
+                <li><strong>GPP (Gross Primary Productivity):</strong> Total rate of photosynthesis / organic matter production.</li>
+                <li><strong>NPP (Net Primary Productivity):</strong> GPP minus respiration losses (R). This is the energy actually available to herbivores.
+                    <br><br>
+                    <span class="mcq-highlight" style="font-size: 1.5rem; padding: 0.5rem 1rem;">NPP = GPP - R</span>
+                </li>
+                <li><strong>Secondary Productivity:</strong> Rate of formation of new organic matter by <span class="mcq-highlight">Consumers</span>.</li>
+                <li><span class="fact-badge">STAT</span> Global NPP of biosphere = <span class="mcq-highlight">170 Billion Tons</span> of dry weight. (Oceans contribute only 55 billion tons despite 70% area).</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Energy Flow and Laws of Thermodynamics</h3>
+        <div class="content-grid two-col">
+            <div>
+                <ul>
+                    <li><strong>First Law:</strong> Energy cannot be created or destroyed. Solar energy &rarr; Chemical energy.</li>
+                    <li><strong>Second Law:</strong> Energy transfer is never 100% efficient. Dissipated as heat (Entropy increases).</li>
+                    <li>Energy flow is <span class="mcq-highlight">Strictly Unidirectional</span>. (Never flows back from carnivore to producer).</li>
+                </ul>
+            </div>
+            <div>
+                <ul>
+                    <li><span class="fact-badge">Name</span> <strong>10% Law:</strong> Proposed by <span class="mcq-highlight">Raymond Lindeman (1942)</span>.</li>
+                    <li>Only 10% of energy is transferred to each successive trophic level. The rest (90%) is lost as heat/respiration.</li>
+                    <li>This limits food chains to usually <span class="mcq-highlight">3 to 5 trophic levels</span>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>Food Chains & Food Webs</h3>
+        <ul>
+            <li><strong>Grazing Food Chain (GFC):</strong> Starts with <span class="mcq-highlight">Green Plants</span>. Primary source of energy is Sun. (e.g., Grass &rarr; Rabbit &rarr; Fox). Major energy conduit in aquatic ecosystems.</li>
+            <li><strong>Detritus Food Chain (DFC):</strong> Starts with <span class="mcq-highlight">Dead Organic Matter</span>. Primary source of energy is Detritus. Composed of decomposers (saprotrophs). Major energy conduit in terrestrial ecosystems.</li>
+            <li><strong>Food Web:</strong> Interconnected network of food chains. More complex food web = <span class="mcq-highlight">More stable ecosystem</span>.</li>
+        </ul>
+
+        <hr>
+
+        <h3>Ecological Pyramids</h3>
+        <ul>
+            <li><span class="fact-badge">Name</span> Concept developed by <span class="mcq-highlight">Charles Elton (1927)</span> (hence called Eltonian Pyramids).</li>
+            <li>Base always represents Producers (Trophic Level 1). Apex represents Top Carnivores.</li>
+            <li><strong>1. Pyramid of Numbers:</strong>
+                <ul class="sub-list">
+                    <li><span class="mcq-highlight">Upright:</span> Grassland and Pond ecosystems.</li>
+                    <li><span class="mcq-highlight">Inverted:</span> Parasitic food chain on a single tree (Tree &rarr; Birds &rarr; Parasites).</li>
+                    <li><span class="mcq-highlight">Spindle-shaped:</span> Forest ecosystem (Tree &rarr; Birds &rarr; Hawk).</li>
+                </ul>
+            </li>
+            <li><strong>2. Pyramid of Biomass:</strong>
+                <ul class="sub-list">
+                    <li><span class="mcq-highlight">Upright:</span> Terrestrial ecosystems (Forests, Grasslands).</li>
+                    <li><span class="mcq-highlight">Inverted:</span> Aquatic ecosystems (Pond, Ocean) because standing crop of phytoplankton is much less than that of zooplankton/fish at any given time.</li>
+                </ul>
+            </li>
+            <li><strong>3. Pyramid of Energy:</strong>
+                <ul class="sub-list">
+                    <li><span class="mcq-highlight">ALWAYS Upright</span>. Can never be inverted. Reflects the laws of thermodynamics.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="callout-box success">
+            <h4 class="callout-title">MCQ Focus: Biogeochemical Cycles</h4>
+            <ul>
+                <li><strong>Gaseous Cycles:</strong> Reservoir is Atmosphere/Hydrosphere. <span class="mcq-term">Carbon, Nitrogen, Oxygen</span>.</li>
+                <li><strong>Sedimentary Cycles:</strong> Reservoir is Earth's Crust. <span class="mcq-term">Phosphorus, Sulphur</span>.</li>
+                
+                <li style="margin-top: 1rem;"><strong>Nitrogen Cycle Bacteria (Highly Tested):</strong></li>
+                <ul class="sub-list">
+                    <li><strong>Nitrogen Fixation (N2 to Ammonia):</strong> <span class="mcq-highlight">Rhizobium</span> (symbiotic in legumes), <span class="mcq-highlight">Azotobacter</span> (free-living aerobic), <span class="mcq-highlight">Clostridium</span> (free-living anaerobic).</li>
+                    <li><strong>Nitrification (Ammonia to Nitrite to Nitrate):</strong> <span class="mcq-highlight">Nitrosomonas / Nitrococcus</span> (Ammonia to Nitrite), <span class="mcq-highlight">Nitrobacter</span> (Nitrite to Nitrate).</li>
+                    <li><strong>Denitrification (Nitrate back to N2 gas):</strong> <span class="mcq-highlight">Pseudomonas</span> and <span class="mcq-highlight">Thiobacillus</span>.</li>
+                </ul>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Ecological Succession</h3>
+        <ul>
+            <li>Gradual, predictable change in species composition over time.</li>
+            <li><strong>Pioneer Species:</strong> First to colonize. (e.g., <span class="mcq-highlight">Lichens</span> on bare rock; <span class="mcq-highlight">Phytoplankton</span> in water).</li>
+            <li><strong>Climax Community:</strong> Final, stable community in equilibrium with the environment (usually a Forest).</li>
+            <li><strong>Sere:</strong> The entire sequence of communities. Individual stages are called seral stages.</li>
+            <li><strong>Primary Succession:</strong> Occurs in lifeless areas (newly cooled lava, bare rock). Extremely slow (takes thousands of years).</li>
+            <li><strong>Secondary Succession:</strong> Occurs where a community previously existed but was destroyed (abandoned farmland, burnt forest). Much faster.</li>
+            <li><strong>Hydrarch Succession:</strong> Takes place in water (Pond &rarr; Swamp &rarr; Forest).</li>
+            <li><strong>Xerarch Succession:</strong> Takes place in dry areas/bare rock (Rock &rarr; Lichen &rarr; Moss &rarr; Grass &rarr; Forest).</li>
+            <li><span class="mcq-highlight">Key Principle:</span> Both Hydrarch and Xerarch succession eventually lead to the same climax community: <span class="mcq-highlight">Mesic (Medium water conditions)</span>.</li>
+        </ul>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 2: BIODIVERSITY
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">2</span> 
+            Biodiversity: Levels, Distribution & Uses
+        </h2>
+
+        <h3>Core Concepts</h3>
+        <ul>
+            <li><span class="fact-badge">Name</span> Term 'Biodiversity' coined by <span class="mcq-highlight">W.G. Rosen (1985)</span>.</li>
+            <li><span class="fact-badge">Name</span> Concept popularized by sociobiologist <span class="mcq-highlight">Edward O. Wilson</span>.</li>
+        </ul>
+
+        <div class="content-grid two-col">
+            <div>
+                <h3>Levels of Biodiversity</h3>
+                <ul>
+                    <li><strong>1. Genetic Diversity:</strong> Variation of genes within a single species. (e.g., India has &gt;50,000 strains of rice and 1,000 varieties of mango). Essential for adaptation.</li>
+                    <li><strong>2. Species Diversity:</strong> Variety of species within a region. Measured by <span class="mcq-term">Species Richness</span> (total count) and <span class="mcq-term">Species Evenness</span> (proportion of each species).</li>
+                    <li><strong>3. Ecosystem Diversity:</strong> Diversity at the ecological or habitat level (Deserts, rain forests, mangroves, coral reefs). India has high ecosystem diversity.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Whittaker's Classification (1972)</h3>
+                <ul>
+                    <li><span class="mcq-highlight">Alpha (&alpha;) Diversity:</span> Diversity within a single local habitat or community.</li>
+                    <li><span class="mcq-highlight">Beta (&beta;) Diversity:</span> Diversity between different habitats (species turnover along environmental gradients).</li>
+                    <li><span class="mcq-highlight">Gamma (&gamma;) Diversity:</span> Total diversity over a large geographical landscape (entire region).</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <h3>Patterns of Biodiversity (Gradients)</h3>
+        <ul>
+            <li><strong>Latitudinal Gradient:</strong> Species diversity <span class="mcq-highlight">decreases</span> as we move away from the equator towards the poles. (Tropics > Temperate > Polar).
+                <ul class="sub-list">
+                    <li><span class="mcq-highlight">Amazon Rainforest</span> (South America) has the greatest biodiversity on Earth.</li>
+                    <li><strong>Why are Tropics richer?</strong> 1) Tropics remained relatively undisturbed by glaciations (more evolutionary time). 2) More constant/predictable environment promotes niche specialization. 3) More solar energy available leading to higher productivity.</li>
+                </ul>
+            </li>
+            <li><strong>Altitudinal Gradient:</strong> Species diversity decreases as altitude/elevation increases on a mountain.</li>
+        </ul>
+
+        <hr>
+
+        <div class="callout-box">
+            <h4 class="callout-title">The Value of Biodiversity</h4>
+            <ul>
+                <li><strong>Consumptive Use Value:</strong> Direct harvesting for consumption (e.g., Food, fuelwood, local medicines).</li>
+                <li><strong>Productive Use Value:</strong> Commercially harvested products sold in markets (e.g., Timber, paper, silk, commercial drugs).
+                    <ul class="sub-list">
+                        <li><span class="mcq-term">Quinine</span> (Malaria drug) from Cinchona tree bark.</li>
+                        <li><span class="mcq-term">Taxol</span> (Anti-cancer drug) from Pacific Yew tree.</li>
+                        <li><span class="mcq-term">Reserpine</span> (Blood pressure) from Rauvolfia serpentina.</li>
+                    </ul>
+                </li>
+                <li><strong>Social Value:</strong> Cultural and religious attachment (e.g., Tulsi, Peepal, Sacred Groves).</li>
+                <li><strong>Aesthetic Value:</strong> Ecotourism, wildlife watching, nature appreciation.</li>
+                <li><strong>Option Value:</strong> Unexplored potential for future use (e.g., discovering a cure for AIDS from an unknown plant).</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Biodiversity Hotspots</h3>
+        <ul>
+            <li><span class="fact-badge">Name</span> Concept proposed by British ecologist <span class="mcq-highlight">Norman Myers (1988)</span>.</li>
+            <li>Regions with extremely high levels of species richness, high degree of endemism, but under severe threat from human activities.</li>
+            <li><strong>Two Strict Criteria to qualify as a Hotspot:</strong>
+                <ul class="sub-list">
+                    <li>Must contain at least <span class="mcq-highlight">1,500 species of endemic vascular plants</span> (>0.5% of world total).</li>
+                    <li>Must have lost at least <span class="mcq-highlight">70% of its primary native vegetation</span>.</li>
+                </ul>
+            </li>
+            <li><span class="fact-badge">STAT</span> There are <span class="mcq-highlight">36 recognized Global Hotspots</span>. They cover only 2.4% of Earth's land surface but house over 50% of plant/vertebrate species.</li>
+            <li><strong>India's 4 Hotspots:</strong>
+                <ol>
+                    <li><span class="mcq-highlight">Western Ghats and Sri Lanka</span> (Exceptionally high amphibian/reptile endemism).</li>
+                    <li><span class="mcq-highlight">Himalayas</span> (Entire Indian Himalayan region).</li>
+                    <li><span class="mcq-highlight">Indo-Burma</span> (North-East India except Assam/Andaman group).</li>
+                    <li><span class="mcq-highlight">Sundaland</span> (Includes Nicobar group of Islands).</li>
+                </ol>
+            </li>
+        </ul>
+
+        <hr>
+
+        <h3>Biogeographic Classification of India</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">India is divided into 10 distinct Biogeographic Zones (Rodgers & Panwar, 1988):</p>
+        <table class="stats-table">
+            <tr>
+                <th>Zone</th>
+                <th>Coverage / Details</th>
+            </tr>
+            <tr>
+                <td><strong>1. Trans-Himalayan</strong></td>
+                <td>~5.6%. Cold, arid (Ladakh, Spiti). High altitude fauna (Snow Leopard).</td>
+            </tr>
+            <tr>
+                <td><strong>2. Himalayan</strong></td>
+                <td>~6.4%. North-West, West, Central, and East Himalayas.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Desert</strong></td>
+                <td>~6.6%. Thar (Rajasthan), Kutch (Gujarat). Great Indian Bustard.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Semi-Arid</strong></td>
+                <td>~16.6%. Transition zone between desert and dense forests (Punjab, Gujarat, MP).</td>
+            </tr>
+            <tr>
+                <td><strong>5. Western Ghats</strong></td>
+                <td>~4.0%. <span class="mcq-highlight">Highest biodiversity in India</span>. Malabar plains to mountains.</td>
+            </tr>
+            <tr>
+                <td><strong>6. Deccan Peninsula</strong></td>
+                <td><span class="mcq-highlight">~42% (Largest Zone)</span>. Central India, distinct dry deciduous forests.</td>
+            </tr>
+            <tr>
+                <td><strong>7. Gangetic Plain</strong></td>
+                <td>~10.8%. Highly fertile, highly populated. Uttar Pradesh, Bihar, Bengal.</td>
+            </tr>
+            <tr>
+                <td><strong>8. Coasts</strong></td>
+                <td>~2.5%. Mangroves, coral reefs (Sunderbans, Gulf of Mannar).</td>
+            </tr>
+            <tr>
+                <td><strong>9. North-East</strong></td>
+                <td>~5.2%. Transition between Indian, Indo-Malayan, and Indo-Chinese regions.</td>
+            </tr>
+            <tr>
+                <td><strong>10. Islands</strong></td>
+                <td>~0.3%. Andaman & Nicobar, Lakshadweep. High endemism.</td>
+            </tr>
+        </table>
+        
+        <p style="margin-top:1rem; color: var(--text-subtle);"><em>Note: India is one of the 17 Mega-diverse countries. It holds ~8.1% of global species diversity on just 2.4% of land area.</em></p>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 3: LOSS OF BIODIVERSITY
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">3</span> 
+            Loss of Biodiversity
+        </h2>
+
+        <h3>Background Extinction vs Mass Extinction</h3>
+        <ul>
+            <li><strong>Background Extinction:</strong> Natural, slow rate of species loss over geological time.</li>
+            <li><strong>Mass Extinction:</strong> Rapid, widespread wiping out of species. Earth has witnessed <span class="mcq-highlight">5 mass extinctions</span> (e.g., KT extinction wiping out dinosaurs).</li>
+            <li>We are currently in the <span class="mcq-highlight">6th Mass Extinction (Anthropocene Extinction)</span>. Current extinction rates are estimated to be 100 to 1,000 times faster than background rates, solely due to human activities.</li>
+        </ul>
+
+        <div class="callout-box">
+            <h4 class="callout-title">The "Evil Quartet" (Causes of Extinction)</h4>
+            <ul>
+                <li><strong>1. Habitat Loss & Fragmentation:</strong> <span class="mcq-highlight">The MOST important cause</span> driving animals to extinction.
+                    <br>&rarr; Example: Amazon rain forest (the "Lungs of the Planet") being cut for beef cattle and soybean cultivation.
+                    <br>&rarr; Fragmentation breaks large habitats into small patches, harming migratory animals and those needing large territories.
+                </li>
+                <li><strong>2. Over-Exploitation:</strong> Humans harvesting species at unsustainable rates.
+                    <br>&rarr; <span class="mcq-highlight">Historical Extinctions:</span> Steller's Sea Cow, Passenger Pigeon, Dodo (Mauritius), Quagga (Africa), Thylacine (Australia).
+                </li>
+                <li><strong>3. Alien / Exotic Species Invasions:</strong> Non-native species introduced intentionally or accidentally, turning invasive and wiping out native flora/fauna.
+                    <br>&rarr; <span class="mcq-term">Nile Perch</span> introduced in Lake Victoria (East Africa) led to the extinction of >200 species of native cichlid fish.
+                    <br>&rarr; <span class="mcq-term">Plant Invaders:</span> <span class="mcq-highlight">Water Hyacinth</span> (Eichhornia - "Terror of Bengal"), <span class="mcq-highlight">Lantana</span>, <span class="mcq-highlight">Parthenium</span> (Carrot grass).
+                    <br>&rarr; <span class="mcq-term">Animal Invaders:</span> African Catfish (Clarias gariepinus) poses a threat to indigenous riverine catfishes.
+                </li>
+                <li><strong>4. Co-Extinctions:</strong> When a host species becomes extinct, the plant/animal species obligatorily associated with it also become extinct.
+                    <br>&rarr; Example: Plant-pollinator mutualism (Pronuba moth and Yucca plant).
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Traits Increasing Susceptibility to Extinction</h3>
+        <ul>
+            <li><span class="mcq-highlight">Large body size</span> (e.g., Elephant, Tiger). Requires more food and space.</li>
+            <li><span class="mcq-highlight">Small population size</span> and low genetic variation (e.g., Cheetah).</li>
+            <li><span class="mcq-highlight">High trophic level</span> (Top predators like eagles, lions). Bioaccumulation of toxins.</li>
+            <li><span class="mcq-highlight">Narrow ecological niche / Specialized diet</span> (e.g., Giant Panda relies only on bamboo).</li>
+            <li><span class="mcq-highlight">Low reproductive rate</span> (e.g., Blue Whale, Albatross).</li>
+        </ul>
+
+        <hr>
+
+        <h3>IUCN Red List Categories</h3>
+        <ul>
+            <li><strong>IUCN:</strong> International Union for Conservation of Nature. Founded 1948. HQ in <span class="mcq-highlight">Gland, Switzerland</span>.</li>
+            <li>Maintains the "Red Data Book" / Red List, evaluating extinction risk.</li>
+        </ul>
+        
+        <table class="stats-table">
+            <tr>
+                <th>Category</th>
+                <th>Definition & Examples</th>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">EX (Extinct)</span></td>
+                <td>No reasonable doubt that the last individual has died. (Dodo, Passenger Pigeon).</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">EW (Extinct in Wild)</span></td>
+                <td>Survives only in captivity or as a naturalized population outside its historic range.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">CR (Critically Endangered)</span></td>
+                <td>Extremely high risk of extinction in the wild in the immediate future. <br><strong>Indian Ex:</strong> <span class="mcq-term">Great Indian Bustard, Pygmy Hog, Gharial, Jerdon's Courser, Vultures</span>.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">EN (Endangered)</span></td>
+                <td>Very high risk of extinction in the near future. <br><strong>Indian Ex:</strong> <span class="mcq-term">Tiger, Asian Elephant, Lion-Tailed Macaque, Red Panda, Gangetic Dolphin</span>.</td>
+            </tr>
+            <tr>
+                <td><span class="mcq-highlight">VU (Vulnerable)</span></td>
+                <td>High risk of extinction in the medium-term future. <br><strong>Indian Ex:</strong> <span class="mcq-term">Snow Leopard, Sloth Bear, Olive Ridley Turtle</span>.</td>
+            </tr>
+            <tr>
+                <td><strong>NT (Near Threatened)</strong></td>
+                <td>Likely to qualify for a threatened category in the near future.</td>
+            </tr>
+            <tr>
+                <td><strong>LC (Least Concern)</strong></td>
+                <td>Widespread and abundant taxa. Lowest risk.</td>
+            </tr>
+            <tr>
+                <td><strong>DD (Data Deficient)</strong></td>
+                <td>Not enough data to make an assessment of its risk of extinction.</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- ==========================================
+         UNIT 4: BIODIVERSITY CONSERVATION
+         ========================================== -->
+    <div class="unit-card">
+        <h2 class="unit-title">
+            <span class="unit-number">4</span> 
+            Biodiversity Conservation & Laws
+        </h2>
+
+        <div class="content-grid two-col">
+            <div>
+                <h3 style="color: #34d399;">In-Situ Conservation (On-Site)</h3>
+                <p style="color: var(--text-subtle);">Conserving biodiversity in its natural habitat. Whole ecosystem protection.</p>
+                <ul>
+                    <li><strong>National Parks:</strong> (<span class="mcq-highlight">IUCN Category II</span>). Highest level of protection. No human activity (grazing, forestry) is allowed. Boundary circumscribed by legislation. 
+                        <br>&rarr; First NP in India: <span class="mcq-term">Jim Corbett NP (1936)</span>.
+                        <br>&rarr; Largest NP: <span class="mcq-term">Hemis NP (Ladakh)</span>.
+                        <br>&rarr; Smallest NP: <span class="mcq-term">South Button Island NP (Andaman)</span>.
+                    </li>
+                    <li><strong>Wildlife Sanctuaries:</strong> (<span class="mcq-highlight">IUCN Category IV</span>). Protection mainly for fauna. Limited human activities (grazing, timber collection) are allowed if they don't interfere with wildlife.</li>
+                    <li><strong>Biosphere Reserves:</strong> Initiated under UNESCO's <span class="mcq-highlight">MAB (Man and the Biosphere)</span> program (1971). 
+                        <br>&rarr; Protects larger areas including human communities.
+                        <br>&rarr; <strong>3 Zones:</strong> <span class="mcq-term">Core Zone</span> (No human activity), <span class="mcq-term">Buffer Zone</span> (Limited activity/research), <span class="mcq-term">Transition Zone</span> (Human settlement/agriculture).
+                        <br>&rarr; First in India: <span class="mcq-term">Nilgiri Biosphere Reserve (1986)</span>. Total 18 in India.
+                    </li>
+                    <li><strong>Sacred Groves:</strong> Tracts of forest set aside and venerated for religious reasons. Huge repositories of rare species.
+                        <br>&rarr; Khasi & Jaintia Hills (Meghalaya).
+                        <br>&rarr; Aravalli Hills (Rajasthan).
+                        <br>&rarr; Western Ghats (Maharashtra/Karnataka).
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 style="color: #f87171;">Ex-Situ Conservation (Off-Site)</h3>
+                <p style="color: var(--text-subtle);">Taking threatened animals/plants out of their natural habitat and placing them in special protective settings.</p>
+                <ul>
+                    <li><strong>Zoological Parks (Zoos):</strong> Captive breeding of threatened animals.</li>
+                    <li><strong>Botanical Gardens:</strong> Living collection of plants for research and education. (e.g., Royal Botanical Gardens Kew, Indian Botanical Garden Howrah).</li>
+                    <li><strong>Seed Banks & Gene Banks:</strong> Storing seeds/genetic material under controlled conditions. (e.g., Svalbard Global Seed Vault).</li>
+                    <li><strong>Cryopreservation:</strong> Advanced technique. Preserving gametes (sperm/eggs), tissues, or embryos at extremely low temperatures (<span class="mcq-highlight">-196°C in Liquid Nitrogen</span>). Maintains viability indefinitely.</li>
+                    <li><strong>Tissue Culture:</strong> Micropropagation of rare plants using a few cells in a lab medium.</li>
+                    <li><strong>In Vitro Fertilization (IVF):</strong> For animals that are critically endangered and cannot breed naturally.</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="callout-box">
+            <h4 class="callout-title">International Environmental Conventions (Must Memorize Years)</h4>
+            <ul>
+                <li><strong>CBD (Convention on Biological Diversity):</strong> Opened for signature at the <span class="mcq-highlight">1992 Earth Summit in Rio de Janeiro</span>. 
+                    <br>&rarr; Legally binding. 
+                    <br>&rarr; 3 Main Goals: 1) Conservation, 2) Sustainable use, 3) Fair/Equitable sharing of benefits.
+                    <br>&rarr; Important Protocols under CBD: <span class="mcq-term">Cartagena Protocol</span> (Biosafety/GMOs) and <span class="mcq-term">Nagoya Protocol</span> (Access and Benefit Sharing).
+                </li>
+                <li><strong>CITES:</strong> Convention on International Trade in Endangered Species of Wild Fauna and Flora. 
+                    <br>&rarr; Signed in <span class="mcq-highlight">1973</span> (Washington Convention). 
+                    <br>&rarr; Regulates cross-border trade of animals/plants to ensure it doesn't threaten their survival. Classifies species into 3 Appendices based on threat level.
+                </li>
+                <li><strong>CMS (Bonn Convention):</strong> Convention on the Conservation of Migratory Species of Wild Animals. Signed in <span class="mcq-highlight">1979</span> in Bonn, Germany.</li>
+                <li><strong>Ramsar Convention:</strong> International treaty for the conservation and sustainable use of <span class="mcq-highlight">Wetlands</span>.
+                    <br>&rarr; Signed in <span class="mcq-highlight">1971</span> in Ramsar, Iran.
+                    <br>&rarr; <span class="mcq-term">Montreux Record:</span> A register of wetland sites under Ramsar where ecological character has changed, is changing, or is likely to change due to human interference. (India has Keoladeo NP and Loktak Lake on this record).
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h3>Important Indian Environmental Legislation & Projects</h3>
+        <table class="stats-table">
+            <tr>
+                <th>Act / Project</th>
+                <th>Year</th>
+                <th>Key Details for MCQ</th>
+            </tr>
+            <tr>
+                <td><strong>Wildlife (Protection) Act</strong></td>
+                <td><span class="mcq-highlight">1972</span></td>
+                <td>Provides legal protection to flora/fauna. Contains strict Schedules. Prohibits hunting. Establishing NPs and Sanctuaries falls under this act.</td>
+            </tr>
+            <tr>
+                <td><strong>Water (Prevention and Control of Pollution) Act</strong></td>
+                <td><span class="mcq-highlight">1974</span></td>
+                <td>Established Central and State Pollution Control Boards (CPCB/SPCB).</td>
+            </tr>
+            <tr>
+                <td><strong>Forest (Conservation) Act</strong></td>
+                <td><span class="mcq-highlight">1980</span></td>
+                <td>Requires Central Government approval before diverting forest land for non-forest purposes (like mining or dams).</td>
+            </tr>
+            <tr>
+                <td><strong>Air (Prevention and Control of Pollution) Act</strong></td>
+                <td><span class="mcq-highlight">1981</span></td>
+                <td>Amended in 1987 to include <span class="mcq-highlight">Noise</span> as an air pollutant.</td>
+            </tr>
+            <tr>
+                <td><strong>Environment (Protection) Act</strong></td>
+                <td><span class="mcq-highlight">1986</span></td>
+                <td>Umbrella legislation enacted in the wake of the <span class="mcq-term">1984 Bhopal Gas Tragedy</span>.</td>
+            </tr>
+            <tr>
+                <td><strong>Biological Diversity Act</strong></td>
+                <td><span class="mcq-highlight">2002</span></td>
+                <td>Enacted to meet CBD obligations. Established National Biodiversity Authority (<span class="mcq-term">NBA</span>) headquartered in Chennai.</td>
+            </tr>
+            <tr>
+                <td><strong>Project Tiger</strong></td>
+                <td><span class="mcq-highlight">1973</span></td>
+                <td>Launched at Jim Corbett National Park.</td>
+            </tr>
+            <tr>
+                <td><strong>Project Elephant</strong></td>
+                <td><span class="mcq-highlight">1992</span></td>
+                <td>Centrally sponsored scheme. Protects elephants, their habitats, and corridors.</td>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
